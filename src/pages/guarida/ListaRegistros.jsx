@@ -10,7 +10,7 @@ import ImagenRayas from '../../components/ImagenRayas'
 import { IDIOMA } from '../../data/secciones'
 import { listar, reordenar } from '../../lib/registros'
 import { simplificar } from '../../lib/texto'
-import { urlArchivo } from '../../lib/urlArchivo'
+import { urlDeRuta } from '../../lib/urlArchivo'
 
 const TEXTOS = {
   es: {
@@ -78,7 +78,7 @@ function Fila({ fila, resumen, ruta, asa }) {
           </span>
         ) : (
           <ImagenRayas
-            src={urlArchivo(imagen)}
+            src={urlDeRuta(imagen)}
             alt=""
             className="size-14 rounded-lg"
           />

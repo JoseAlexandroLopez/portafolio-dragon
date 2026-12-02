@@ -7,6 +7,8 @@ const TITULOS = {
 
 // Franja del alto de la pantalla: etiqueta (ícono + "01 · NOMBRE"), título y contenido.
 // Con "id" se puede llegar a ella con un enlace (#id).
+// "chico" baja el tamaño del título, para los que son largos.
+// "lado" va a la derecha del texto; en pantallas angostas, debajo.
 // El margen izquierdo deja sitio a los nombres de la columna del dragón.
 function Bloque({
   id,
@@ -15,9 +17,25 @@ function Bloque({
   etiqueta,
   titulo,
   nivel: Titulo = 'h1',
+  chico = false,
   papel = false,
+  lado,
   children,
 }) {
+  const texto = (
+    <>
+      <Etiqueta icono={icono} papel={papel}>
+        {numero ? `${numero} · ${etiqueta}` : etiqueta}
+      </Etiqueta>
+      <Titulo
+        className={`max-w-full leading-tight font-bold wrap-anywhere ${TITULOS[chico ? 'h2' : Titulo]}`}
+      >
+        {titulo}
+      </Titulo>
+      {children}
+    </>
+  )
+
   return (
     <section
       id={id}
@@ -26,13 +44,14 @@ function Bloque({
         papel ? 'papel' : ''
       }`}
     >
-      <Etiqueta icono={icono} papel={papel}>
-        {numero ? `${numero} · ${etiqueta}` : etiqueta}
-      </Etiqueta>
-      <Titulo className={`leading-tight font-bold ${TITULOS[Titulo]}`}>
-        {titulo}
-      </Titulo>
-      {children}
+      {lado ? (
+        <div className="grid w-full max-w-7xl grid-cols-1 items-center gap-12 xl:grid-cols-2 xl:gap-16">
+          <div className="flex min-w-0 flex-col items-start gap-6">{texto}</div>
+          {lado}
+        </div>
+      ) : (
+        texto
+      )}
     </section>
   )
 }

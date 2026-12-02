@@ -23,7 +23,7 @@ function TarjetaHobby({ hobby, idioma }) {
       </div>
       {hobby.imagen_path && (
         <ImagenRayas
-          src={urlArchivo(hobby.imagen_path)}
+          src={urlArchivo('fotos', hobby.imagen_path)}
           alt=""
           className="aspect-4/3 w-full rounded-xl"
         />

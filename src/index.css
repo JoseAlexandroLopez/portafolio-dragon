@@ -24,6 +24,22 @@
 
   --font-titulo: 'Chakra Petch', sans-serif;
   --font-texto: 'Zen Kaku Gothic New', sans-serif;
+
+  --animate-aparecer: aparecer 200ms ease-out;
+  --animate-cinta: cinta 30s linear infinite;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Fondo claro: el oro no se distingue, así que el foco va en bermellón oscuro. */

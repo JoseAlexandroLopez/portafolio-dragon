@@ -80,17 +80,24 @@ function campos() {
 function vistaPrevia(valores, idioma) {
   return (
     <TarjetaHabilidad
-      habilidad={valores}
+      habilidades={[valores]}
       idioma={idioma}
-      proyecto={
-        valores.proyecto_id && (
-          <NombreRelacion
-            tabla="proyectos"
-            id={valores.proyecto_id}
-            campo="titulo"
-            idioma={idioma}
-          />
-        )
+      proyectos={
+        valores.proyecto_id
+          ? [
+              {
+                clave: valores.proyecto_id,
+                nombre: (
+                  <NombreRelacion
+                    tabla="proyectos"
+                    id={valores.proyecto_id}
+                    campo="titulo"
+                    idioma={idioma}
+                  />
+                ),
+              },
+            ]
+          : []
       }
     />
   )

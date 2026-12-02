@@ -19,7 +19,7 @@ function TarjetaObra({ obra, idioma }) {
   return (
     <figure className="papel w-full max-w-80 overflow-hidden rounded-[14px]">
       <ImagenRayas
-        src={urlArchivo(obra.imagen_path)}
+        src={urlArchivo('obras', obra.imagen_path)}
         alt=""
         texto={FALTA[idioma].obra}
         className="aspect-4/5 w-full"

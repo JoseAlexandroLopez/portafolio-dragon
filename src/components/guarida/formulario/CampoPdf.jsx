@@ -1,7 +1,7 @@
 import { useController, useFormContext } from 'react-hook-form'
 import { IDIOMA } from '../../../data/secciones'
 import { subirPdf } from '../../../lib/archivos'
-import { urlArchivo } from '../../../lib/urlArchivo'
+import { urlDeRuta } from '../../../lib/urlArchivo'
 import Boton from '../../Boton'
 import ZonaArchivo from '../ZonaArchivo'
 import { describir } from './ayudas'
@@ -58,7 +58,7 @@ function CampoPdf({ nombre, etiqueta, ayuda }) {
           <div className="flex flex-wrap gap-3">
             <Boton
               variante="secundario"
-              href={urlArchivo(field.value)}
+              href={urlDeRuta(field.value)}
               target="_blank"
               rel="noreferrer"
             >

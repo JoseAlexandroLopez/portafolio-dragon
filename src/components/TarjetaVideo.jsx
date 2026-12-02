@@ -15,7 +15,7 @@ function TarjetaVideo({ video, idioma }) {
     >
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         <ImagenRayas
-          src={urlArchivo(video.miniatura_path)}
+          src={urlArchivo('videos', video.miniatura_path)}
           alt=""
           className="absolute inset-0"
         />

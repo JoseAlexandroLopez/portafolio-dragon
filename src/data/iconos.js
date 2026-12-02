@@ -19,6 +19,10 @@ export const ICONOS = {
   cuadro: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path>', // Arte (panel)
   documento: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>', // CV (panel)
   controles: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle>', // Ajustes (panel)
+  anterior: '<path d="M19 12H5M11 6l-6 6 6 6"></path>', // Flecha (mesa de fotos)
+  siguiente: '<path d="M5 12h14M13 6l6 6-6 6"></path>', // Flecha (mesa de fotos)
+  abajo: '<path d="M12 5v14M6 13l6 6 6-6"></path>', // Flecha (Inicio)
+  pausa: '<circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path>', // Cinta de tecnologías
   asa: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path>', // Arrastrar (panel)
   subir: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>', // Subir imágenes (panel)
 };

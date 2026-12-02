@@ -12,7 +12,7 @@ function TarjetaFoto({ foto, idioma }) {
   return (
     <figure className="w-full max-w-80 rounded bg-washi-2 p-3.5 text-sumi">
       <ImagenRayas
-        src={urlArchivo(foto.imagen_path)}
+        src={urlArchivo('fotos', foto.imagen_path)}
         alt=""
         texto={FALTA[idioma].foto}
         className="aspect-square w-full rounded-xs"

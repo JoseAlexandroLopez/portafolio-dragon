@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
 import ColumnaDragon from './ColumnaDragon'
 import Encabezado from './Encabezado'
@@ -33,7 +33,10 @@ function Layout() {
         tabIndex={-1}
         className="flex flex-1 scroll-mt-19 flex-col pb-16 outline-none! md:pb-0 md:pl-20"
       >
-        <Outlet />
+        {/* Mientras se descarga una página aparte, queda a la vista la anterior. */}
+        <Suspense fallback={<div className="papel flex-1" />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )

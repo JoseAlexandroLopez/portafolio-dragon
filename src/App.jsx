@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import Cargando from './components/guarida/Cargando'
 import Layout from './components/Layout'
 import { SECCIONES } from './data/secciones'
@@ -10,8 +10,10 @@ import Habilidades from './pages/Habilidades'
 import Inicio from './pages/Inicio'
 import NoEncontrada from './pages/NoEncontrada'
 import Proyectos from './pages/Proyectos'
-import SobreMi from './pages/SobreMi'
 import Trayectoria from './pages/Trayectoria'
+
+// El detalle de un proyecto trae Supabase y Motion, que pesan.
+const Proyecto = lazy(() => import('./pages/Proyecto'))
 
 // El panel se descarga aparte: quien visita el portafolio no lo necesita.
 const Guarida = lazy(() => import('./pages/guarida/Guarida'))
@@ -29,9 +31,16 @@ function App() {
       />
       <Route element={<Layout />}>
         <Route path={SECCIONES.inicio.ruta} element={<Inicio />} />
-        <Route path={SECCIONES.sobreMi.ruta} element={<SobreMi />} />
+        <Route
+          path="/sobre-mi"
+          element={<Navigate to={SECCIONES.sobreMi.ruta} replace />}
+        />
         <Route path={SECCIONES.habilidades.ruta} element={<Habilidades />} />
         <Route path={SECCIONES.proyectos.ruta} element={<Proyectos />} />
+        <Route
+          path={`${SECCIONES.proyectos.ruta}/:slug`}
+          element={<Proyecto />}
+        />
         <Route path={SECCIONES.trayectoria.ruta} element={<Trayectoria />} />
         <Route path={SECCIONES.flox.ruta} element={<Flox />} />
         <Route

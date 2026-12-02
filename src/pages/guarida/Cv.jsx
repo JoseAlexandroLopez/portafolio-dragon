@@ -57,7 +57,7 @@ const TEXTOS = {
 // Siempre es el mismo archivo. El ?v= cambia con cada subida,
 // así el navegador no muestra el CV viejo que tenía guardado.
 function urlCv({ cv_path, updated_at }) {
-  return cv_path && `${urlArchivo(cv_path)}?v=${Date.parse(updated_at)}`
+  return cv_path && `${urlArchivo('cv', cv_path)}?v=${Date.parse(updated_at)}`
 }
 
 function Cv({ titulo }) {

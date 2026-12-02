@@ -2,7 +2,7 @@
 export const IDIOMA = 'es'
 
 // "numero" es null en las páginas sin número.
-// "parteDe" indica que la página no tiene ícono propio en la columna del dragón.
+// "parteDe" indica que la sección no tiene ícono propio en la columna del dragón.
 export const SECCIONES = {
   inicio: {
     ruta: '/',
@@ -15,8 +15,10 @@ export const SECCIONES = {
       en: 'Alexandro López · Systems Engineer',
     },
   },
+  // No es una página: es una sección dentro de Inicio.
   sobreMi: {
-    ruta: '/sobre-mi',
+    ruta: '/#sobre-mi',
+    ancla: 'sobre-mi',
     parteDe: 'inicio',
     numero: null,
     icono: 'persona',
@@ -24,19 +26,30 @@ export const SECCIONES = {
       es: 'Quién está detrás del dragón',
       en: 'Who is behind the dragon',
     },
-    titulo: { es: 'Sobre mí', en: 'About me' },
+    titulo: { es: 'Hola, soy Alexandro.', en: 'Hi, I am Alexandro.' },
+    papel: true, // fondo washi
   },
   habilidades: {
     ruta: '/habilidades',
     numero: '01',
     icono: 'sol',
     nombre: { es: 'Habilidades', en: 'Skills' },
+    titulo: { es: 'Mi sol de técnicas', en: 'My sun of skills' },
+    tituloPestana: {
+      es: 'Habilidades · Alexandro López',
+      en: 'Skills · Alexandro López',
+    },
   },
   proyectos: {
     ruta: '/proyectos',
     numero: '02',
     icono: 'carpeta',
     nombre: { es: 'Proyectos', en: 'Projects' },
+    titulo: { es: 'Expedientes', en: 'Case files' },
+    tituloPestana: {
+      es: 'Proyectos · Alexandro López',
+      en: 'Projects · Alexandro López',
+    },
     papel: true, // fondo washi
   },
   trayectoria: {
@@ -72,4 +85,9 @@ export const SECCIONES = {
     icono: 'carta',
     nombre: { es: 'Contacto', en: 'Contact' },
   },
+}
+
+// Enlace al expediente de un proyecto.
+export function rutaProyecto(slug) {
+  return `${SECCIONES.proyectos.ruta}/${slug}`
 }

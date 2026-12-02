@@ -14,6 +14,7 @@ function ImagenRayas({ src, alt, texto, className = '' }) {
           src={src}
           alt={alt}
           loading="lazy"
+          draggable={false}
           className="size-full object-cover"
           onError={() => setFallida(src)}
         />

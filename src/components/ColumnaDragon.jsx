@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { IDIOMA, SECCIONES } from '../data/secciones'
 import Icono from './Icono'
 
@@ -9,18 +9,16 @@ const CLAVE = 'dragon-visitadas'
 const TITULO_NAV = { es: 'Secciones', en: 'Sections' }
 
 // Busca qué ícono corresponde a la dirección actual.
-// "enSubpagina" es true en las páginas sin ícono propio, como Sobre mí.
+// "exacta" es false en las páginas de adentro, como /proyectos/travelia.
 function buscarActiva(pathname, hash) {
   const ruta = pathname.replace(/\/+$/, '') || '/'
-  const [id, seccion] =
+  const exacta =
     TODAS.find(([, s]) => s.ruta === ruta + hash) ??
-    TODAS.find(([, s]) => s.ruta === ruta) ??
-    []
+    TODAS.find(([, s]) => s.ruta === ruta)
+  const [id, seccion] =
+    exacta ?? TODAS.find(([, s]) => ruta.startsWith(`${s.ruta}/`)) ?? []
 
-  return {
-    activa: seccion?.parteDe ?? id,
-    enSubpagina: Boolean(seccion?.parteDe),
-  }
+  return { activa: seccion?.parteDe ?? id, exacta: Boolean(exacta) }
 }
 
 function leerVisitadas() {
@@ -60,17 +58,14 @@ const ESTILOS = {
   pendiente: { icono: 'text-niebla', rombo: 'border-niebla bg-sumi' },
 }
 
-function Enlace({ seccion, estado }) {
+function Enlace({ seccion, estado, exacta }) {
   const { ruta, numero, icono, nombre } = seccion
   const texto = numero ? `${numero} · ${nombre[IDIOMA]}` : nombre[IDIOMA]
 
   return (
-    // NavLink no distingue /trayectoria de /trayectoria#certificados,
-    // por eso aria-current depende de "estado".
-    <NavLink
+    <Link
       to={ruta}
-      end
-      aria-current={estado === 'activa' ? 'page' : false}
+      aria-current={estado === 'activa' ? (exacta ? 'page' : 'true') : undefined}
       aria-label={texto}
       className="group relative flex size-full flex-col items-center justify-center gap-2 -outline-offset-2! md:flex-row md:justify-start md:gap-3 md:px-4"
     >
@@ -84,14 +79,14 @@ function Enlace({ seccion, estado }) {
       >
         {texto}
       </span>
-    </NavLink>
+    </Link>
   )
 }
 
 // Columna a la izquierda; por debajo de 768 px, barra inferior.
 function ColumnaDragon() {
   const { pathname, hash } = useLocation()
-  const { activa, enSubpagina } = buscarActiva(pathname, hash)
+  const { activa, exacta } = buscarActiva(pathname, hash)
   const visitadas = useVisitadas(activa)
 
   function estadoDe(id) {
@@ -106,13 +101,12 @@ function ColumnaDragon() {
     >
       <ul className="relative flex h-16 md:h-full md:flex-col md:justify-center md:before:absolute md:before:inset-y-0 md:before:left-[21px] md:before:w-0.5 md:before:bg-linea">
         {EN_COLUMNA.map(([id, seccion]) => (
-          <li
-            key={id}
-            // En Sobre mí, NavLink no marca el ojo porque enlaza a otra página.
-            aria-current={id === activa && enSubpagina ? 'true' : undefined}
-            className="min-w-0 flex-1 md:max-h-16"
-          >
-            <Enlace seccion={seccion} estado={estadoDe(id)} />
+          <li key={id} className="min-w-0 flex-1 md:max-h-16">
+            <Enlace
+              seccion={seccion}
+              estado={estadoDe(id)}
+              exacta={exacta}
+            />
           </li>
         ))}
       </ul>

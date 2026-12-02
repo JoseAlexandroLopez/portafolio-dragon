@@ -1,7 +1,7 @@
 import { useController, useFormContext } from 'react-hook-form'
 import { IDIOMA } from '../../../data/secciones'
 import { subirImagen } from '../../../lib/archivos'
-import { urlArchivo } from '../../../lib/urlArchivo'
+import { urlDeRuta } from '../../../lib/urlArchivo'
 import ImagenRayas from '../../ImagenRayas'
 import ListaOrdenable from '../ListaOrdenable'
 import ZonaArchivo from '../ZonaArchivo'
@@ -86,7 +86,7 @@ function CampoImagenes({
             {(elemento, asa) => (
               <>
                 <ImagenRayas
-                  src={urlArchivo(elemento.id)}
+                  src={urlDeRuta(elemento.id)}
                   alt={elemento.nombre}
                   texto={elemento.nombre}
                   className="size-30 rounded-xl"

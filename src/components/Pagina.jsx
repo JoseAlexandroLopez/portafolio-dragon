@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useTituloPestana } from '../lib/useTituloPestana'
 import Bloque from './Bloque'
 
 // Primer bloque de cada página. También cambia el título de la pestaña.
@@ -7,9 +7,7 @@ function Pagina({
   tituloPestana = `${titulo} · Alexandro López`,
   ...props
 }) {
-  useEffect(() => {
-    document.title = tituloPestana
-  }, [tituloPestana])
+  useTituloPestana(tituloPestana)
 
   return <Bloque titulo={titulo} {...props} />
 }
