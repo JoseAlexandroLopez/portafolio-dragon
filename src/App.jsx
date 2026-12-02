@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
+import Cargando from './components/guarida/Cargando'
 import Layout from './components/Layout'
 import { SECCIONES } from './data/secciones'
 import Contacto from './pages/Contacto'
@@ -11,9 +13,20 @@ import Proyectos from './pages/Proyectos'
 import SobreMi from './pages/SobreMi'
 import Trayectoria from './pages/Trayectoria'
 
+// El panel se descarga aparte: quien visita el portafolio no lo necesita.
+const Guarida = lazy(() => import('./pages/guarida/Guarida'))
+
 function App() {
   return (
     <Routes>
+      <Route
+        path="/guarida/*"
+        element={
+          <Suspense fallback={<Cargando />}>
+            <Guarida />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route path={SECCIONES.inicio.ruta} element={<Inicio />} />
         <Route path={SECCIONES.sobreMi.ruta} element={<SobreMi />} />

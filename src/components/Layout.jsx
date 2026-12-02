@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
-import { IDIOMA } from '../data/secciones'
 import ColumnaDragon from './ColumnaDragon'
 import Encabezado from './Encabezado'
-
-const SALTAR = { es: 'Saltar al contenido', en: 'Skip to content' }
+import SaltarAlContenido from './SaltarAlContenido'
 
 // Al cambiar de página sube al inicio. Si la dirección lleva #ancla, va a esa sección.
 function useDesplazamiento() {
@@ -27,12 +25,7 @@ function Layout() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <a
-        href="#contenido"
-        className="fixed top-4 left-4 z-30 inline-flex min-h-11 -translate-y-24 items-center rounded-lg bg-bermellon px-6 font-titulo font-semibold text-sumi focus:translate-y-0"
-      >
-        {SALTAR[IDIOMA]}
-      </a>
+      <SaltarAlContenido />
       <Encabezado />
       <ColumnaDragon />
       <main

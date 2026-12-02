@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio con tu foto — Despierta al dragón</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2EBDD}a:hover{color:#DDA846}
+button{font:inherit;cursor:pointer}
+@keyframes cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; background: #141210; color: #F2EBDD; font-family: 'Zen Kaku Gothic New', sans-serif">
+
+<nav aria-label="Columna del dragón" style="position: absolute; left: 26px; top: 168px; display: flex; flex-direction: column; gap: 22px; padding-left: 14px; border-left: 2px solid #3A332D">
+<a href="Main.dc.html" title="Inicio" aria-label="Inicio" aria-current="page" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E2452B"><span style="width: 12px; height: 12px; background: #E2452B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"></path><path d="M12 8.5c1.2 1.2 1.2 5.8 0 7c-1.2-1.2-1.2-5.8 0-7z"></path></svg></a>
+<a href="Habilidades.dc.html" title="Habilidades" aria-label="Habilidades" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></a>
+<a href="Proyectos.dc.html" title="Proyectos" aria-label="Proyectos" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+<a href="Trayectoria.dc.html" title="Trayectoria" aria-label="Trayectoria" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 10l4 6 3-4 5 8z"></path></svg></a>
+<a href="Trayectoria.dc.html" title="Certificados" aria-label="Certificados" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"></path></svg></a>
+<a href="Flox.dc.html" title="FLOX" aria-label="FLOX" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z"></path></svg></a>
+<a href="Hobbies.dc.html" title="Fuera del código" aria-label="Fuera del código" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"></rect><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"></path></svg></a>
+<a href="Contacto.dc.html" title="Contacto" aria-label="Contacto" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #A39B8E"><span style="width: 10px; height: 10px; border: 2px solid #6B645B; transform: rotate(45deg); margin-left: -22px"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></a>
+</nav>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 28px 48px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<img src="/_blob/2f32cda3218850bb9f610bd765fa4332" alt="Alexandro López, Ingeniero de Sistemas" style="height: 46px; width: 123px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Chakra Petch', sans-serif">
+<div style="display: flex; border: 1px solid #3A332D; border-radius: 999px; padding: 3px">
+<button style="border: 0; border-radius: 999px; padding: 8px 14px; background: #F2EBDD; color: #141210; font-weight: 700; font-size: 13px">ES</button>
+<button style="border: 0; border-radius: 999px; padding: 8px 14px; background: transparent; color: #A39B8E; font-weight: 700; font-size: 13px">EN</button>
+</div>
+<button aria-label="Activar sonido" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #3A332D; background: transparent; color: #F2EBDD; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></button>
+<a href="#" style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; padding: 12px 18px; border: 1px solid #F2EBDD; border-radius: 8px; text-decoration: none">Descargar CV</a>
+</div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 48px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 22px; display: flex; align-items: center; gap: 10px; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.3em; color: #DDA846"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"></path><path d="M12 8.5c1.2 1.2 1.2 5.8 0 7c-1.2-1.2-1.2-5.8 0-7z"></path></svg>DESPIERTA AL DRAGÓN</p>
+<h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 66px; line-height: 1; font-weight: 700; letter-spacing: -0.01em">Despierto ideas y las convierto en <span style="color: #E2452B">sistemas.</span></h1>
+<p style="margin: 28px 0 0; max-width: 600px; font-size: 20px; line-height: 1.6; color: #D8D0C1">Soy Alexandro López, ingeniero de Sistemas e Informática en Cusco. Diseño interfaces, desarrollo webs y apps móviles, y conecto todo con datos, redes y automatización.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; font-family: 'Chakra Petch', sans-serif">
+<a href="Proyectos.dc.html" style="font-size: 16px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 24px; background: #E2452B; color: #141210; border-radius: 8px; text-decoration: none">Ver expedientes →</a>
+<a href="SobreMi.dc.html" style="font-size: 16px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 24px; border: 1px solid #6B645B; border-radius: 8px; text-decoration: none">Conóceme ↓</a>
+<a href="Contacto.dc.html" style="font-size: 16px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 8px; text-decoration: underline; text-underline-offset: 6px">Hablemos</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; font-size: 14px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #1E1B18; border: 1px solid #3A332D; color: #D8D0C1"><b style="color: #DDA846">Ahora</b> · Desarrollando Travelia, app móvil</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #1E1B18; border: 1px solid #3A332D; color: #D8D0C1">Fundador de FLOX</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #1E1B18; border: 1px solid #3A332D; color: #D8D0C1">Certificado CCNA · Cisco</span>
+</div>
+</div>
+
+<div style="flex: 0 0 580px; position: relative; height: 620px">
+<sc-if value="{{ awake }}" hint-placeholder-val="{{ true }}">
+<img src="/_blob/6575587ad9d450c208dfbb80abe3c55b" alt="El dragón despierto detrás de Alexandro, delante del sol bermellón" style="position: absolute; left: 0; top: 0; width: 470px; height: 528px">
+</sc-if>
+<sc-if value="{{ dormant }}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/1c74ffa00dd8510c6b944571df23604b" alt="El dragón dormido detrás de Alexandro, apenas visible" style="position: absolute; left: 0; top: 0; width: 470px; height: 534px; opacity: 0.14">
+</sc-if>
+<div style="position: absolute; right: 0; bottom: 0; width: 330px; height: 440px">
+<svg role="img" aria-label="Espacio para tu foto recortada, sin fondo" width="330" height="440" viewBox="0 0 330 440" style="position: absolute; inset: 0">
+<defs><pattern id="rayas-foto" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="20" fill="#2A2622"></rect><rect x="10" width="10" height="20" fill="#1E1B18"></rect></pattern></defs>
+<g fill="url(#rayas-foto)" stroke="#6B645B" stroke-width="2" stroke-dasharray="6 6">
+<path d="M8 440C8 330 70 272 165 272S322 330 322 440Z"></path>
+<rect x="138" y="200" width="54" height="80"></rect>
+<ellipse cx="165" cy="142" rx="66" ry="82"></ellipse>
+</g>
+</svg>
+<p style="position: absolute; left: 0; right: 0; bottom: 46px; margin: 0; text-align: center; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #F2EBDD">[TU FOTO]</p>
+<p style="position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font-size: 13px; color: #A39B8E">recortada, sin fondo, de pecho para arriba</p>
+</div>
+<p style="position: absolute; right: 8px; top: 206px; margin: 0; padding: 8px 12px; background: #DDA846; color: #141210; border-radius: 6px; transform: rotate(6deg); font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em">ESTE SOY YO ↓</p>
+<button onPointerDown="{{ hold }}" onPointerUp="{{ release }}" onPointerLeave="{{ release }}" onClick="{{ click }}" aria-label="Mantén presionado para despertar al dragón que está detrás de mí" style="position: absolute; left: 0; bottom: 0; width: 132px; height: 132px; border-radius: 999px; border: 0; background: #1E1B18; color: #F2EBDD; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Chakra Petch', sans-serif">
+<svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="66" cy="66" r="58" fill="none" stroke="#3A332D" stroke-width="6"></circle><circle cx="66" cy="66" r="58" fill="none" stroke="{{ ringColor }}" stroke-width="6" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="{{ ringOffset }}"></circle></svg>
+<span style="position: relative; font-size: 15px; font-weight: 700; letter-spacing: 0.12em">{{ label }}</span>
+<span style="position: relative; font-size: 11px; color: #A39B8E; margin-top: 4px">{{ sub }}</span>
+</button>
+<sc-if value="{{ awake }}" hint-placeholder-val="{{ true }}">
+<p style="position: absolute; left: 0; top: 0; margin: 0; padding: 10px 14px; background: #DDA846; color: #141210; border-radius: 8px; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 700">Rugido desbloqueado · secreto 1 de 7</p>
+</sc-if>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #E2452B; color: #141210; height: 64px; overflow: hidden; display: flex; align-items: center; font-family: 'Chakra Petch', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; white-space: nowrap">
+<div style="display: flex; gap: 28px; animation: cinta 30s linear infinite"><span>HTML ✦ CSS ✦ JAVASCRIPT ✦ REACT ✦ UI/UX ✦ APPS MÓVILES ✦ SQL SERVER ✦ CISCO CCNA ✦ ANYLOGIC ✦ N8N ✦ ARDUINO ✦ ADOBE ✦</span><span>HTML ✦ CSS ✦ JAVASCRIPT ✦ REACT ✦ UI/UX ✦ APPS MÓVILES ✦ SQL SERVER ✦ CISCO CCNA ✦ ANYLOGIC ✦ N8N ✦ ARDUINO ✦ ADOBE ✦</span></div>
+</div>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 88px 48px 96px">
+<p style="margin: 0 0 14px; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.3em; color: #DDA846">EL RECORRIDO</p>
+<h2 style="margin: 0 0 40px; font-family: 'Chakra Petch', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 700">Recorre al dragón, escama por escama.</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-family: 'Chakra Petch', sans-serif">
+<a href="Habilidades.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #E2452B; color: #141210; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #141210"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #141210">01 · HABILIDADES</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Mi sol de técnicas</span></span></a>
+<a href="Proyectos.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">02 · PROYECTOS</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Expedientes resueltos</span></span></a>
+<a href="Trayectoria.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 10l4 6 3-4 5 8z"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">03 · TRAYECTORIA</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">El camino hasta aquí</span></span></a>
+<a href="Trayectoria.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">04 · CERTIFICADOS</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Mi libro de sellos</span></span></a>
+<a href="Flox.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">05 · FLOX</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Mi emprendimiento en video</span></span></a>
+<a href="Hobbies.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"></rect><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">06 · FUERA DEL CÓDIGO</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Pintura, ajedrez, básquet y box</span></span></a>
+<a href="Contacto.dc.html" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1E1B18; border: 1px solid #3A332D; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #E2452B"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A39B8E">07 · CONTACTO</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">Sella tu mensaje</span></span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: transparent; border: 1px dashed #DDA846; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 72%, 86% 100%, 0 100%)"><span style="color: #DDA846"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"></path><path d="M12 8.5c1.2 1.2 1.2 5.8 0 7c-1.2-1.2-1.2-5.8 0-7z"></path></svg></span><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #DDA846">SECRETOS</span><span style="display: block; font-size: 19px; font-weight: 700; margin-top: 6px">¿Encontraste los 7?</span></span></a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["despierto","dormido"],"default":"despierto"},"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearInterval(this.timer); }
+  current() {
+    const s = this.state || {};
+    const awake = s.awake !== undefined ? s.awake : (this.props.estado ?? 'despierto') !== 'dormido';
+    const p = s.p !== undefined ? s.p : (awake ? 100 : 0);
+    return { awake, p };
+  }
+  run(step) {
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      const { p } = this.current();
+      const next = Math.max(0, Math.min(100, p + step));
+      if (next >= 100) { clearInterval(this.timer); this.justWoke = true; this.setState({ p: 100, awake: true }); return; }
+      if (next <= 0) { clearInterval(this.timer); this.setState({ p: 0, awake: false }); return; }
+      this.setState({ p: next, awake: false });
+    }, 30);
+  }
+  renderVals() {
+    const { awake, p } = this.current();
+    return {
+      awake, dormant: !awake,
+      ringOffset: String(364.4 * (1 - p / 100)),
+      ringColor: awake ? '#DDA846' : '#E2452B',
+      label: awake ? 'DESPIERTO' : 'MANTÉN',
+      sub: awake ? 'toca para dormirlo' : 'para despertar',
+      hold: () => { if (!this.current().awake) this.run(3); },
+      release: () => { if (!this.current().awake) this.run(-6); },
+      click: () => {
+        if (this.justWoke) { this.justWoke = false; return; }
+        if (this.current().awake) { clearInterval(this.timer); this.setState({ p: 0, awake: false }); }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

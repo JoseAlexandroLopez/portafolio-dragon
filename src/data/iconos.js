@@ -15,4 +15,10 @@ export const ICONOS = {
   guante: '<path d="M7 10V7a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a2 2 0 0 1-2-2z"></path><path d="M7 12H5.5A1.5 1.5 0 0 1 4 10.5 1.5 1.5 0 0 1 5.5 9H7M8 21h8"></path>', // Box
   persona: '<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"></path>', // Quién soy
   camara: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13.5" r="3.5"></circle>', // Fotos (panel)
+  tablero: '<rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect>', // Resumen (panel)
+  cuadro: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="m21 16-5-5-8 8"></path>', // Arte (panel)
+  documento: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path>', // CV (panel)
+  controles: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle>', // Ajustes (panel)
+  asa: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path>', // Arrastrar (panel)
+  subir: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>', // Subir imágenes (panel)
 };
