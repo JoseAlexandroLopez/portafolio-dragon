@@ -1,11 +1,30 @@
-import { Outlet } from 'react-router'
+import { useEffect } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { IDIOMA } from '../data/secciones'
 import ColumnaDragon from './ColumnaDragon'
 import Encabezado from './Encabezado'
 
 const SALTAR = { es: 'Saltar al contenido', en: 'Skip to content' }
 
+// Al cambiar de página sube al inicio. Si la dirección lleva #ancla, va a esa sección.
+function useDesplazamiento() {
+  const { hash, key, pathname } = useLocation()
+  const tipo = useNavigationType()
+
+  useEffect(() => {
+    const destino = hash && document.getElementById(hash.slice(1))
+    if (destino) {
+      destino.scrollIntoView()
+      destino.focus({ preventScroll: true })
+    } else if (tipo !== 'POP') {
+      window.scrollTo(0, 0)
+    }
+  }, [hash, key, pathname, tipo])
+}
+
 function Layout() {
+  useDesplazamiento()
+
   return (
     <div className="flex min-h-svh flex-col">
       <a

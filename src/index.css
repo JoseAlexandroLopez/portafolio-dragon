@@ -26,6 +26,13 @@
   --font-texto: 'Zen Kaku Gothic New', sans-serif;
 }
 
+/* Fondo claro: el oro no se distingue, así que el foco va en bermellón oscuro. */
+@utility papel {
+  --foco: var(--color-bermellon-osc);
+  background-color: var(--color-washi);
+  color: var(--color-sumi);
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -43,7 +50,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-oro);
+    outline: 2px solid var(--foco, var(--color-oro));
     outline-offset: 2px;
   }
 

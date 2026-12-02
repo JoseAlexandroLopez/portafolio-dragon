@@ -1,8 +1,8 @@
 // Idioma activo. Más adelante lo cambiará el selector ES/EN.
 export const IDIOMA = 'es'
 
-// "numero" es null en las páginas que no están numeradas en la guía de marca.
-// El 04 está reservado para Certificados.
+// "numero" es null en las páginas sin número.
+// "parteDe" indica que la página no tiene ícono propio en la columna del dragón.
 export const SECCIONES = {
   inicio: {
     ruta: '/',
@@ -17,9 +17,14 @@ export const SECCIONES = {
   },
   sobreMi: {
     ruta: '/sobre-mi',
+    parteDe: 'inicio',
     numero: null,
     icono: 'persona',
-    nombre: { es: 'Sobre mí', en: 'About me' },
+    nombre: {
+      es: 'Quién está detrás del dragón',
+      en: 'Who is behind the dragon',
+    },
+    titulo: { es: 'Sobre mí', en: 'About me' },
   },
   habilidades: {
     ruta: '/habilidades',
@@ -39,6 +44,15 @@ export const SECCIONES = {
     numero: '03',
     icono: 'montana',
     nombre: { es: 'Trayectoria', en: 'Career' },
+  },
+  // No es una página: es una sección dentro de Trayectoria.
+  certificados: {
+    ruta: '/trayectoria#certificados',
+    ancla: 'certificados',
+    numero: '04',
+    icono: 'medalla',
+    nombre: { es: 'Certificados', en: 'Certificates' },
+    papel: true,
   },
   flox: {
     ruta: '/flox',

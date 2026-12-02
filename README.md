@@ -1,16 +1,24 @@
-# React + Vite
+# Despierta al dragón · Portafolio de Alexandro López
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portafolio personal de Alexandro López, ingeniero de Sistemas e Informática en Cusco, Perú. La visita recorre el cuerpo de un dragón frente a un sol bermellón: habilidades, proyectos, trayectoria y certificados.
 
-Currently, two official plugins are available:
+El sitio está en construcción.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React y Vite (JavaScript)
+- Tailwind CSS v4
+- React Router
+- Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Comandos
 
-## Expanding the Oxlint configuration
+Necesitas tener Node.js instalado.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Comando | Qué hace |
+| --- | --- |
+| `npm install` | Instala las dependencias |
+| `npm run dev` | Inicia el servidor local |
+| `npm run build` | Compila el sitio en `dist/` |
+| `npm run preview` | Muestra el sitio compilado |
+| `npm run lint` | Revisa el código |
