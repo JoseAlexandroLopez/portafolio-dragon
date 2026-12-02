@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* Solo los archivos "latin": cubren español e inglés. */
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-700.css';
+
+/* "static" mantiene todas las variables aunque todavía no se usen. */
+@theme static {
+  --color-sumi: #141210;
+  --color-sumi-2: #1e1b18;
+  --color-sumi-3: #2a2622;
+  --color-linea: #3a332d;
+  --color-washi: #f2ebdd;
+  --color-washi-2: #f7f2e7;
+  --color-bermellon: #e2452b;
+  --color-bermellon-osc: #c23a22;
+  --color-oro: #dda846;
+  --color-piedra: #6b645b;
+  --color-niebla: #a39b8e;
+
+  --font-titulo: 'Chakra Petch', sans-serif;
+  --font-texto: 'Zen Kaku Gothic New', sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-sumi);
+    color: var(--color-washi);
+    font-family: var(--font-texto);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  button {
+    font-family: var(--font-titulo);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
