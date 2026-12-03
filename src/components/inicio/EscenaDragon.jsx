@@ -1,11 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { useIdioma } from '../../lib/useIdioma'
 import { usePressHold } from '../../lib/usePressHold'
-import {
-  descubrirSecreto,
-  SECRETOS,
-  TOTAL_SECRETOS,
-} from '../../lib/useSecretos'
+import { descubrirSecreto, SECRETOS } from '../../lib/useSecretos'
+import AvisoSecreto from '../AvisoSecreto'
 import Icono from '../Icono'
 import BotonDespertar from './BotonDespertar'
 
@@ -19,13 +16,13 @@ const TEXTOS = {
     despierto: 'El dragón despierto delante del sol bermellón',
     dormido: 'El dragón dormido, apenas visible',
     soyYo: 'Este soy yo',
-    secreto: (n, total) => `Rugido desbloqueado · secreto ${n} de ${total}`,
+    rugido: 'Rugido desbloqueado',
   },
   en: {
     despierto: 'The dragon awake in front of the vermilion sun',
     dormido: 'The dragon asleep, barely visible',
     soyYo: 'This is me',
-    secreto: (n, total) => `Roar unlocked · secret ${n} of ${total}`,
+    rugido: 'Roar unlocked',
   },
 }
 
@@ -84,9 +81,7 @@ function EscenaDragon() {
 
       <div aria-live="polite" className="absolute top-0 left-0">
         {despierto && (
-          <p className="rounded-lg bg-oro px-3.5 py-2.5 font-titulo text-[0.8125rem] leading-tight font-bold text-sumi motion-safe:animate-aparecer">
-            {t.secreto(SECRETOS.despertar, TOTAL_SECRETOS)}
-          </p>
+          <AvisoSecreto frase={t.rugido} numero={SECRETOS.despertar} />
         )}
       </div>
     </div>

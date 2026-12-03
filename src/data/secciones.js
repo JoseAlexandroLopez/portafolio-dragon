@@ -57,6 +57,11 @@ export const SECCIONES = {
     numero: '03',
     icono: 'montana',
     nombre: { es: 'Trayectoria', en: 'Career' },
+    titulo: { es: 'El camino hasta aquí', en: 'The road so far' },
+    tituloPestana: {
+      es: 'Trayectoria · Alexandro López',
+      en: 'Career · Alexandro López',
+    },
   },
   // No es una página: es una sección dentro de Trayectoria.
   certificados: {
@@ -65,6 +70,7 @@ export const SECCIONES = {
     numero: '04',
     icono: 'medalla',
     nombre: { es: 'Certificados', en: 'Certificates' },
+    titulo: { es: 'Mi libro de sellos', en: 'My book of seals' },
     papel: true,
   },
   flox: {
@@ -72,18 +78,42 @@ export const SECCIONES = {
     numero: '05',
     icono: 'play',
     nombre: { es: 'FLOX', en: 'FLOX' },
+    titulo: {
+      es: 'FLOX · Vende más y pierde menos',
+      en: 'FLOX · Sell more, lose less',
+    },
+    tituloPestana: {
+      es: 'FLOX · Alexandro López',
+      en: 'FLOX · Alexandro López',
+    },
   },
   fueraDelCodigo: {
     ruta: '/fuera-del-codigo',
     numero: '06',
     icono: 'mando',
     nombre: { es: 'Fuera del código', en: 'Beyond the code' },
+    titulo: {
+      es: 'Lo que hago cuando cierro la laptop',
+      en: 'What I do when I close the laptop',
+    },
+    tituloPestana: {
+      es: 'Fuera del código · Alexandro López',
+      en: 'Beyond the code · Alexandro López',
+    },
   },
   contacto: {
     ruta: '/contacto',
     numero: '07',
     icono: 'carta',
     nombre: { es: 'Contacto', en: 'Contact' },
+    titulo: {
+      es: '¿Construimos algo juntos?',
+      en: 'Shall we build something together?',
+    },
+    tituloPestana: {
+      es: 'Contacto · Alexandro López',
+      en: 'Contact · Alexandro López',
+    },
   },
 }
 

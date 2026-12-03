@@ -6,7 +6,13 @@ const oyentes = new Set()
 export const TOTAL_SECRETOS = 7
 
 // Número de cada secreto. Los demás se agregan al construir su sección.
-export const SECRETOS = { despertar: 1 }
+export const SECRETOS = {
+  despertar: 1,
+  mate: 4,
+  encestar: 5,
+  camino: 6,
+  sellar: 7,
+}
 
 function leer() {
   try {

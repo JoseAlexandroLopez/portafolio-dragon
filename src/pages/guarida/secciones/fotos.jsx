@@ -16,7 +16,8 @@ const TEXTOS = {
     foto: 'Foto',
     pie: 'Pie de foto',
     lugar: 'Lugar',
-    lugarAyuda: 'La página del sitio donde aparece.',
+    lugarAyuda:
+      'La página del sitio donde aparece. En Hobbies, nombra el hobby en el pie (pintura, ajedrez, básquet o box) y la foto irá a su tarjeta.',
   },
   en: {
     nuevo: 'New photo',
@@ -24,7 +25,8 @@ const TEXTOS = {
     foto: 'Photo',
     pie: 'Caption',
     lugar: 'Place',
-    lugarAyuda: 'The page of the site where it appears.',
+    lugarAyuda:
+      'The page of the site where it appears. In Hobbies, name the hobby in the caption (painting, chess, basketball or boxing) and the photo goes to its card.',
   },
 }
 const t = { ...COMUNES, ...TEXTOS[IDIOMA] }

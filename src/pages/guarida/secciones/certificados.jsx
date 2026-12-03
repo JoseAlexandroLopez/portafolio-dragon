@@ -101,7 +101,11 @@ function campos() {
 }
 
 function vistaPrevia(valores, idioma) {
-  return <TarjetaCertificado certificado={valores} idioma={idioma} />
+  return (
+    <div className="papel w-full rounded-2xl p-5">
+      <TarjetaCertificado certificado={valores} idioma={idioma} />
+    </div>
+  )
 }
 
 export const certificados = {

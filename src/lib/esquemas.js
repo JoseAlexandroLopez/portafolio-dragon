@@ -9,6 +9,7 @@ const MENSAJES = {
     obligatorio: 'Este campo es obligatorio.',
     largo: (n) => `Usa ${n} caracteres como máximo.`,
     url: 'Escribe una dirección completa, con https://',
+    correo: 'Escribe un correo, por ejemplo nombre@dominio.com',
     tiktok: 'Pega un enlace de TikTok, por ejemplo https://www.tiktok.com/@usuario/video/123',
     slug: 'Usa solo minúsculas, números y guiones.',
     opcion: 'Elige una opción.',
@@ -19,6 +20,7 @@ const MENSAJES = {
     obligatorio: 'This field is required.',
     largo: (n) => `Use ${n} characters at most.`,
     url: 'Type a full address, with https://',
+    correo: 'Type an email, for example name@domain.com',
     tiktok: 'Paste a TikTok link, for example https://www.tiktok.com/@user/video/123',
     slug: 'Use only lowercase letters, numbers and hyphens.',
     opcion: 'Choose an option.',
@@ -49,6 +51,8 @@ export const bilingue = (nombre, max, { obligatorio = false } = {}) => ({
 
 export const url = () =>
   texto(500).refine((valor) => !valor || leerUrl(valor), m.url)
+
+export const correo = () => z.union([z.literal(''), z.email(m.correo)])
 
 export const urlTikTok = () =>
   textoObligatorio(500).refine(

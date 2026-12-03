@@ -1,17 +1,8 @@
-import Boton from '../Boton'
+import EnlaceExterno from '../EnlaceExterno'
 
 const TEXTOS = {
-  es: { demo: 'Ver demo', codigo: 'Ver código', nueva: '(se abre en otra pestaña)' },
-  en: { demo: 'View demo', codigo: 'View code', nueva: '(opens in a new tab)' },
-}
-
-function Externo({ href, variante, children, nueva }) {
-  return (
-    <Boton href={href} variante={variante} target="_blank" rel="noreferrer">
-      {children} <span aria-hidden="true">↗</span>
-      <span className="sr-only">{nueva}</span>
-    </Boton>
-  )
+  es: { demo: 'Ver demo', codigo: 'Ver código' },
+  en: { demo: 'View demo', codigo: 'View code' },
 }
 
 // Enlaces a la demo y al código. Solo aparecen los que existen.
@@ -22,14 +13,14 @@ function EnlacesExpediente({ proyecto, idioma, variante = 'primario' }) {
   return (
     <>
       {demo && (
-        <Externo href={demo} variante={variante} nueva={t.nueva}>
+        <EnlaceExterno href={demo} variante={variante}>
           {t.demo}
-        </Externo>
+        </EnlaceExterno>
       )}
       {repo && (
-        <Externo href={repo} variante="secundario" nueva={t.nueva}>
+        <EnlaceExterno href={repo} variante="secundario">
           {t.codigo}
-        </Externo>
+        </EnlaceExterno>
       )}
     </>
   )

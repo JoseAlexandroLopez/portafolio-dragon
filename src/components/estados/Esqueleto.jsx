@@ -145,7 +145,7 @@ function Fotos() {
 
 function Cuadricula({ forma }) {
   return (
-    <div className="grid w-full grid-cols-2 gap-5 lg:grid-cols-4">
+    <div className="grid w-full grid-cols-2 gap-5 xl:grid-cols-4">
       {veces(4, (i) => (
         <Pieza key={i} className={forma} />
       ))}
@@ -156,7 +156,7 @@ function Cuadricula({ forma }) {
 // Tarjetas de papel con ícono, dibujo y texto.
 function Hobbies() {
   return (
-    <div className="grid w-full gap-5 md:grid-cols-2">
+    <div className="grid w-full gap-5 xl:grid-cols-2">
       {veces(4, (i) => (
         <div key={i} className="papel flex flex-col gap-4 rounded-[18px] p-6">
           <div className="flex items-center gap-3.5">
@@ -188,6 +188,19 @@ function Ajustes() {
   )
 }
 
+// Formulario de Contacto.
+function Carta() {
+  return (
+    <div className="papel flex min-h-160 w-full max-w-2xl flex-col gap-10 rounded-md p-6 sm:p-10">
+      <Pieza className="h-6 w-1/2 rounded-lg" />
+      {veces(3, (i) => (
+        <Lineas key={i} anchos={['w-1/4', 'w-full']} />
+      ))}
+      <Pieza className="mt-auto size-28 self-end rounded-xl" />
+    </div>
+  )
+}
+
 const FORMAS = {
   proyectos: <Proyectos />,
   proyecto: <Expediente />,
@@ -197,8 +210,10 @@ const FORMAS = {
   fotos: <Fotos />,
   obras: <Cuadricula forma="aspect-4/5 rounded-[14px]" />,
   videos: <Cuadricula forma="aspect-9/16 rounded-2xl" />,
+  demos: <Cuadricula forma="h-92.5 rounded-2xl" />,
   hobbies: <Hobbies />,
   ajustes: <Ajustes />,
+  carta: <Carta />,
 }
 
 // Silueta de la sección mientras carga. "seccion" es una clave de FORMAS.

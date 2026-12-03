@@ -23,6 +23,11 @@ export const ICONOS = {
   siguiente: '<path d="M5 12h14M13 6l6 6-6 6"></path>', // Flecha (mesa de fotos)
   abajo: '<path d="M12 5v14M6 13l6 6 6-6"></path>', // Flecha (Inicio)
   pausa: '<circle cx="12" cy="12" r="9"></circle><path d="M10 9v6M14 9v6"></path>', // Cinta de tecnologías
+  ventana: '<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"></path>', // FLOX Web
+  flujo: '<circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><path d="M6 8.5v7M8.5 6H11a4 4 0 0 1 4 4v.5M8.5 18H11a4 4 0 0 0 4-4v-.5"></path>', // FLOX Auto
+  sensor: '<circle cx="12" cy="12" r="2"></circle><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a9.9 9.9 0 0 0 0 14M19 5a9.9 9.9 0 0 1 0 14"></path>', // FLOX Sense
+  desplegar: '<path d="m6 9 6 6 6-6"></path>', // Servicios de FLOX
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"></path>', // Visor de video
   asa: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path>', // Arrastrar (panel)
   subir: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path>', // Subir imágenes (panel)
 };

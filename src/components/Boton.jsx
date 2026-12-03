@@ -9,6 +9,9 @@ const VARIANTES = {
     'border-transparent bg-bermellon text-sumi enabled:hover:bg-oro [a]:hover:bg-oro',
   secundario:
     'border-current enabled:hover:border-bermellon [a]:hover:border-bermellon',
+  // Para las tarjetas de papel y bermellón.
+  oscuro: 'border-transparent bg-sumi text-washi enabled:hover:text-oro',
+  borde: 'border-current enabled:hover:bg-sumi enabled:hover:text-washi',
 }
 
 // Con "to" es un enlace interno, con "href" uno externo y sin ellos un botón.

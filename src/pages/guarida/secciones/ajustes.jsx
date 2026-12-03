@@ -3,29 +3,39 @@ import CampoTexto from '../../../components/guarida/formulario/CampoTexto'
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import { REDES } from '../../../data/opciones'
 import { IDIOMA } from '../../../data/secciones'
-import { url } from '../../../lib/esquemas'
+import { correo, url } from '../../../lib/esquemas'
 
 const TEXTOS = {
   es: {
     disponible: 'Disponible para trabajar',
-    redes: 'Enlaces a redes',
-    redesAyuda: 'Los que dejes vacíos no aparecerán en el sitio.',
+    redes: 'Correo y redes',
+    redesAyuda:
+      'En Contacto salen correo, LinkedIn, WhatsApp, GitHub y FLOX. Los que dejes vacíos no aparecen.',
+    correo: 'Correo',
+    correoEjemplo: 'nombre@dominio.com',
   },
   en: {
     disponible: 'Available for work',
-    redes: 'Social links',
-    redesAyuda: 'The empty ones will not appear on the site.',
+    redes: 'Email and social links',
+    redesAyuda:
+      'Contact shows email, LinkedIn, WhatsApp, GitHub and FLOX. The empty ones do not appear.',
+    correo: 'Email',
+    correoEjemplo: 'name@domain.com',
   },
 }
 const t = TEXTOS[IDIOMA]
 
-// La base de datos guarda las redes juntas: { github: 'https://...' }.
-// El formulario tiene una caja por red: red_github, red_linkedin...
-const CAJAS = Object.keys(REDES).map((red) => [red, `red_${red}`])
+// La base de datos guarda todo junto: { correo: '...', github: 'https://...' }.
+// El formulario tiene una caja por red: red_correo, red_github...
+const CAJAS = ['correo', ...Object.keys(REDES)].map((red) => [
+  red,
+  `red_${red}`,
+])
 
 const esquema = z.object({
   disponible: z.boolean(),
   ...Object.fromEntries(CAJAS.map(([, caja]) => [caja, url()])),
+  red_correo: correo(),
 })
 
 const vacio = {
@@ -43,13 +53,19 @@ function campos() {
         </legend>
         <p className="text-sm text-niebla">{t.redesAyuda}</p>
         <div className="grid gap-4.5 sm:grid-cols-2">
-          {CAJAS.map(([red, caja]) => (
+          <CampoTexto
+            nombre="red_correo"
+            etiqueta={t.correo}
+            type="email"
+            placeholder={t.correoEjemplo}
+          />
+          {Object.entries(REDES).map(([red, { nombre, ejemplo }]) => (
             <CampoTexto
               key={red}
-              nombre={caja}
-              etiqueta={REDES[red].nombre}
+              nombre={`red_${red}`}
+              etiqueta={nombre}
               type="url"
-              placeholder={REDES[red].ejemplo}
+              placeholder={ejemplo}
             />
           ))}
         </div>
