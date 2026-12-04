@@ -5,7 +5,7 @@ import CamposBilingues from '../../../components/guarida/formulario/CamposBiling
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import TarjetaFoto from '../../../components/TarjetaFoto'
 import { LUGARES_FOTO } from '../../../data/opciones'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { COMUNES } from '../../../data/textosPanel'
 import { bilingue, imagenObligatoria, opcion } from '../../../lib/esquemas'
 

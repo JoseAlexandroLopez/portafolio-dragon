@@ -2,63 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { INTERESES } from '../../data/contacto'
+import { SECRETOS } from '../../data/secretos'
 import { enviarMensaje } from '../../lib/enviarMensaje'
 import { esquemaMensaje, MAXIMOS } from '../../lib/esquemaMensaje'
-import { useIdioma } from '../../lib/useIdioma'
-import { descubrirSecreto, SECRETOS } from '../../lib/useSecretos'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
+import { descubrirSecreto } from '../../lib/useSecretos'
 import CampoCarta from './CampoCarta'
 import CartaEntregada from './CartaEntregada'
-
-const TEXTOS = {
-  es: {
-    carta: 'Escríbeme una carta',
-    saludo: 'Querido Alexandro:',
-    nombre: ['Tu nombre', 'Miguel'],
-    correo: ['Tu correo', 'miguel@correo.com'],
-    quiero: 'Quiero (opcional)',
-    mensaje: ['Tu mensaje', 'Hola Alexandro, tengo una idea para…'],
-    trampa: 'No llenes esta casilla',
-    nota: 'Al sellarlo, el dragón entrega tu mensaje.',
-    sellar: 'Sellar',
-    yEnviar: 'y enviar',
-    enviando: 'Enviando…',
-    fallo:
-      'No pude entregar tu mensaje. Tu texto sigue aquí: revisa tu conexión y séllalo otra vez.',
-    errores: {
-      falta: {
-        nombre: 'Escribe tu nombre.',
-        correo: 'Escribe tu correo, para poder responderte.',
-        mensaje: 'Escribe tu mensaje.',
-      },
-      formato: 'Revisa el correo. Debe verse así: nombre@dominio.com',
-      largo: (n) => `Usa ${n} caracteres como máximo.`,
-    },
-  },
-  en: {
-    carta: 'Write me a letter',
-    saludo: 'Dear Alexandro,',
-    nombre: ['Your name', 'María Quispe'],
-    correo: ['Your email', 'maria@email.com'],
-    quiero: 'I want (optional)',
-    mensaje: ['Your message', 'Hi Alexandro, I have an idea for…'],
-    trampa: 'Leave this box empty',
-    nota: 'Once you seal it, the dragon delivers your message.',
-    sellar: 'Seal',
-    yEnviar: 'and send',
-    enviando: 'Sending…',
-    fallo:
-      'I could not deliver your message. Your text is still here: check your connection and seal it again.',
-    errores: {
-      falta: {
-        nombre: 'Type your name.',
-        correo: 'Type your email, so I can answer you.',
-        mensaje: 'Type your message.',
-      },
-      formato: 'Check the email. It should look like this: name@domain.com',
-      largo: (n) => `Use ${n} characters at most.`,
-    },
-  },
-}
 
 const VACIA = { nombre: '', correo: '', interes: null, mensaje: '', trampa: '' }
 
@@ -67,7 +17,7 @@ const CAMPOS = ['nombre', 'correo', 'mensaje']
 
 function Opcion({ children, ...props }) {
   return (
-    <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sumi px-4 font-titulo text-sm font-bold transition-colors hover:border-bermellon-osc has-checked:bg-sumi has-checked:text-washi has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--foco)">
+    <label className="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sumi px-4 font-titulo text-sm font-bold hundible hover:border-bermellon-osc has-checked:bg-sumi has-checked:text-washi has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--foco)">
       <input type="radio" className="sr-only" {...props} />
       {children}
     </label>
@@ -76,7 +26,7 @@ function Opcion({ children, ...props }) {
 
 function Carta() {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().contacto.carta
   const { register, handleSubmit, reset, resetField, setFocus, formState } =
     useForm({
       resolver: zodResolver(esquemaMensaje),
@@ -186,7 +136,7 @@ function Carta() {
           <legend className="mb-2 font-titulo text-[0.8125rem] font-bold tracking-[0.16em] text-piedra uppercase">
             {t.quiero}
           </legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {Object.entries(INTERESES).map(([clave, nombre]) => (
               <Opcion key={clave} value={clave} {...register('interes')}>
                 {nombre[idioma]}
@@ -222,7 +172,7 @@ function Carta() {
           <button
             type="submit"
             aria-disabled={isSubmitting}
-            className="flex size-28 shrink-0 -rotate-6 cursor-pointer items-center justify-center rounded-xl bg-bermellon-osc text-washi-2 transition-transform enabled:hover:scale-105 enabled:active:scale-95 aria-disabled:scale-100 aria-disabled:cursor-wait aria-disabled:opacity-60"
+            className="flex size-28 shrink-0 -rotate-6 cursor-pointer items-center justify-center rounded-xl bg-bermellon-osc text-washi-2 transition-transform motion-safe:enabled:hover:scale-105 motion-safe:enabled:active:scale-95 aria-disabled:scale-100 aria-disabled:cursor-wait aria-disabled:opacity-60"
           >
             <span className="flex size-[94%] flex-col items-center justify-center gap-1 rounded-lg border-3 border-washi-2">
               <span

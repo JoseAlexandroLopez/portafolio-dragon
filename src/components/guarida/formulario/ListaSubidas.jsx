@@ -1,4 +1,4 @@
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { ERRORES_SUBIDA } from '../../../data/textosPanel'
 import ImagenRayas from '../../ImagenRayas'
 import BarraProgreso from '../BarraProgreso'

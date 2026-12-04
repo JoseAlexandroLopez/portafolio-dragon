@@ -1,37 +1,36 @@
 import { useState } from 'react'
-import { FUERA_DEL_CODIGO } from '../../data/hobbies'
 import { detalleObra } from '../../lib/detalleObra'
 import { enIdioma } from '../../lib/enIdioma'
 import { urlArchivo } from '../../lib/urlArchivo'
 import { useObras } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
+import Aparece from '../Aparece'
 import EstadoError from '../estados/EstadoError'
 import EstadoVacio from '../estados/EstadoVacio'
 import Esqueleto from '../estados/Esqueleto'
 import TarjetaObra from '../TarjetaObra'
 import Ventana from '../Ventana'
 
-const TEXTOS = {
-  es: { ver: 'Ver obra: ', cerrar: 'Cerrar obra' },
-  en: { ver: 'View artwork: ', cerrar: 'Close artwork' },
-}
-
-// La obra entera, sin recortar.
-function VisorObra({ obra, alCerrar }) {
+// La obra entera, sin recortar. "ancho" y "alto" son los de la imagen.
+function VisorObra({ obra, ancho, alto, alCerrar }) {
   const idioma = useIdioma()
   const titulo = enIdioma(obra, 'titulo', idioma)
 
   return (
     <Ventana
       titulo={titulo}
-      cerrar={TEXTOS[idioma].cerrar}
+      cerrar={useTextos().hobbies.galeria.cerrar}
       alCerrar={alCerrar}
       className="w-[min(56rem,100vw-1rem)]"
     >
       <img
         src={urlArchivo('obras', obra.imagen_path)}
         alt={titulo}
-        className="mx-auto max-h-[calc(100dvh-9.5rem)] min-h-40 max-w-full rounded-xl object-contain"
+        width={ancho}
+        height={alto}
+        loading="lazy"
+        decoding="async"
+        className="mx-auto h-auto w-auto max-h-[calc(100dvh-9.5rem)] min-h-40 max-w-full rounded-xl object-contain"
       />
       <p className="text-sm text-niebla">{detalleObra(obra, idioma)}</p>
     </Ventana>
@@ -41,21 +40,34 @@ function VisorObra({ obra, alCerrar }) {
 // Obras publicadas en el panel. Al tocar una se ve entera.
 function Galeria() {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().hobbies.galeria
   const { data, isPending, isLoadingError, refetch } = useObras()
   const [abierta, setAbierta] = useState(null)
+
+  // El tamaño sale de la tarjeta, que ya descargó la misma imagen.
+  function abrir(obra, tarjeta) {
+    const imagen = tarjeta.querySelector('img')
+    setAbierta({
+      obra,
+      ancho: imagen?.naturalWidth || undefined,
+      alto: imagen?.naturalHeight || undefined,
+    })
+  }
 
   if (isPending) return <Esqueleto seccion="obras" />
   if (isLoadingError) return <EstadoError alReintentar={refetch} />
   if (data.length === 0) return <EstadoVacio seccion="obras" />
   return (
     <>
-      <p className="text-lg">{FUERA_DEL_CODIGO[idioma].galeria.intro}</p>
+      <p className="text-lg">{t.intro}</p>
       <ul className="grid w-full max-w-7xl grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4">
-        {data.map((obra) => (
-          <li
+        {data.map((obra, i) => (
+          // transition-[translate]: solo el hover, para no frenar a Aparece.
+          <Aparece
+            como="li"
             key={obra.id}
-            className="relative rounded-[14px] outline-offset-2 outline-oro transition-transform has-[:focus-visible]:outline-2 motion-safe:hover:-translate-y-1"
+            espera={(i % 4) * 0.06}
+            className="group relative rounded-[14px] outline-offset-2 outline-oro transition-[translate] has-[:focus-visible]:outline-2 motion-safe:hover:-translate-y-1"
           >
             <TarjetaObra
               obra={obra}
@@ -63,7 +75,9 @@ function Galeria() {
               envolver={(titulo) => (
                 <button
                   type="button"
-                  onClick={() => setAbierta(obra)}
+                  onClick={({ currentTarget }) =>
+                    abrir(obra, currentTarget.closest('li'))
+                  }
                   className="cursor-pointer text-left outline-none! after:absolute after:inset-0"
                 >
                   <span className="sr-only">{t.ver}</span>
@@ -71,11 +85,11 @@ function Galeria() {
                 </button>
               )}
             />
-          </li>
+          </Aparece>
         ))}
       </ul>
       {abierta && (
-        <VisorObra obra={abierta} alCerrar={() => setAbierta(null)} />
+        <VisorObra {...abierta} alCerrar={() => setAbierta(null)} />
       )}
     </>
   )

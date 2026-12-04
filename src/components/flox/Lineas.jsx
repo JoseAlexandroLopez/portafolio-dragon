@@ -1,34 +1,36 @@
-import { FLOX, LINEAS } from '../../data/flox'
-import { useIdioma } from '../../lib/useIdioma'
+import { LINEAS } from '../../data/flox'
+import { useTextos } from '../../lib/useIdioma'
+import Aparece from '../Aparece'
 import Icono from '../Icono'
 
 // Al tocar el nombre se abre el detalle. Es un <details>: funciona con el teclado.
 function Servicio({ servicio, abierto }) {
-  const idioma = useIdioma()
-
   return (
     <li className="border-t border-linea">
       <details open={abierto} className="group">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2.5 leading-snug font-bold transition-colors hover:text-oro [&::-webkit-details-marker]:hidden">
-          {servicio.nombre[idioma]}
+        <summary className="my-1 flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2.5 leading-snug font-bold transition-colors hover:text-oro [&::-webkit-details-marker]:hidden">
+          {servicio.nombre}
           <Icono
             nombre="desplegar"
             tamano={20}
             className="text-oro transition-transform group-open:rotate-180"
           />
         </summary>
-        <p className="pb-4">{servicio.texto[idioma]}</p>
+        <p className="pb-4">{servicio.texto}</p>
       </details>
     </li>
   )
 }
 
-function Linea({ linea }) {
-  const idioma = useIdioma()
-  const { nombre, icono, pronto, servicios } = linea
+function Linea({ linea, espera }) {
+  const t = useTextos().flox.lineas
+  const { id, nombre, icono, pronto } = linea
+  const servicios = t.servicios[id]
 
   return (
-    <li
+    <Aparece
+      como="li"
+      espera={espera}
       className={`flex flex-col gap-4 rounded-[14px] border bg-sumi-2 p-6 ${
         pronto ? 'border-dashed border-oro' : 'border-linea'
       }`}
@@ -38,33 +40,33 @@ function Linea({ linea }) {
         <h3 className="text-xl leading-tight font-bold">{nombre}</h3>
         {pronto && (
           <p className="rounded-full border-2 border-dashed border-oro px-3 py-1 font-titulo text-[0.8125rem] leading-snug font-bold text-oro">
-            {pronto[idioma]}
+            {t.pronto}
           </p>
         )}
       </div>
       <ul>
-        {servicios.map((servicio) => (
+        {servicios.map((servicio, i) => (
           <Servicio
-            key={servicio.nombre.es}
+            key={i}
             servicio={servicio}
             abierto={servicios.length === 1}
           />
         ))}
       </ul>
-    </li>
+    </Aparece>
   )
 }
 
 // Las tres líneas de FLOX con sus servicios.
 function Lineas() {
-  const t = FLOX[useIdioma()].lineas
+  const t = useTextos().flox.lineas
 
   return (
     <div className="flex w-full max-w-7xl flex-col gap-6">
       <p className="max-w-2xl text-lg">{t.intro}</p>
       <ul className="grid items-start gap-5 lg:grid-cols-3">
-        {LINEAS.map((linea) => (
-          <Linea key={linea.nombre} linea={linea} />
+        {LINEAS.map((linea, i) => (
+          <Linea key={linea.id} linea={linea} espera={i * 0.06} />
         ))}
       </ul>
       <p className="text-lg">{t.nota}</p>

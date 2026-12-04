@@ -7,7 +7,7 @@ import ListaOrdenable from '../../components/guarida/ListaOrdenable'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
 import Icono from '../../components/Icono'
 import ImagenRayas from '../../components/ImagenRayas'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { listar, reordenar } from '../../lib/registros'
 import { simplificar } from '../../lib/texto'
 import { urlDeRuta } from '../../lib/urlArchivo'
@@ -163,7 +163,7 @@ function ListaRegistros({ seccion, titulo, ruta }) {
       titulo={titulo}
       acciones={<Boton to={`${ruta}/nuevo`}>{seccion.textos.nuevo}</Boton>}
     >
-      <p role="status" className={mensaje ? 'font-medium text-oro' : 'sr-only'}>
+      <p role="status" className={mensaje ? 'font-bold text-oro' : 'sr-only'}>
         {mensaje}
       </p>
       {(errorCarga || errorOrden) && (

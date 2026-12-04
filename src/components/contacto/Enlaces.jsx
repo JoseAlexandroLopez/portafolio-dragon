@@ -1,7 +1,6 @@
-import { CONTACTO } from '../../data/contacto'
 import { canalesDe } from '../../lib/canales'
 import { useAjustes } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import Esqueleto from '../estados/Esqueleto'
 import EstadoError from '../estados/EstadoError'
 
@@ -19,7 +18,7 @@ function Nombre({ children }) {
 // Enlaces de la tabla ajustes. Se editan en la guarida, en Ajustes.
 function Enlaces() {
   const idioma = useIdioma()
-  const t = CONTACTO[idioma]
+  const { comunes, contacto: t } = useTextos()
   const { data, isPending, isLoadingError, refetch } = useAjustes()
 
   if (isPending) return <Esqueleto seccion="ajustes" />
@@ -45,7 +44,7 @@ function Enlaces() {
                 <>
                   {' '}
                   <span aria-hidden="true">↗</span>
-                  <span className="sr-only">{t.nuevaPestana}</span>
+                  <span className="sr-only">{comunes.pestana}</span>
                 </>
               )}
             </span>

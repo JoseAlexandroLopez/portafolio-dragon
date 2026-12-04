@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router'
 import Boton from '../../components/Boton'
 import EstadoCarga from '../../components/guarida/EstadoCarga'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { momentoLegible } from '../../lib/fechas'
 import { actualizar, listarMensajes } from '../../lib/registros'
 import { useCarga } from '../../lib/useCarga'
@@ -189,7 +189,7 @@ function Mensajes({ titulo }) {
           </button>
         ))}
       </div>
-      <p role="status" className={aviso ? 'font-medium text-oro' : 'sr-only'}>
+      <p role="status" className={aviso ? 'font-bold text-oro' : 'sr-only'}>
         {aviso}
       </p>
       {visibles.length === 0 ? (

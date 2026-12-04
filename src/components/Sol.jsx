@@ -1,12 +1,7 @@
 import { useRef } from 'react'
 import { AREAS } from '../data/proyectos'
-import { useIdioma } from '../lib/useIdioma'
+import { useIdioma, useTextos } from '../lib/useIdioma'
 import { useEnPantalla } from '../lib/useEnPantalla'
-
-const TEXTOS = {
-  es: { areas: 'Áreas', nivel: (n) => `nivel ${n} de 5` },
-  en: { areas: 'Areas', nivel: (n) => `level ${n} of 5` },
-}
 
 // Medidas del dibujo. El centro del sol es el punto 0,0.
 const DISCO = 78
@@ -56,7 +51,7 @@ const TECLAS = {
 // Si el espacio es angosto, los botones van debajo del sol.
 function Sol({ areas, elegida, alElegir, idDe, idPanel }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().habilidades
   const [marco, vista] = useEnPantalla()
   const botones = useRef([])
   const total = areas.length
@@ -100,7 +95,7 @@ function Sol({ areas, elegida, alElegir, idDe, idPanel }) {
                 <path
                   d={trazo(profundidad, ancho)}
                   style={{ '--espera': `${i * 60}ms` }}
-                  className={`transition-transform duration-500 ease-out motion-safe:delay-(--espera) ${
+                  className={`transition-transform duration-400 ease-out motion-safe:delay-(--espera) ${
                     vista ? 'scale-100' : 'scale-0'
                   } ${i === elegida ? 'fill-oro' : 'fill-bermellon'}`}
                 />
@@ -136,7 +131,7 @@ function Sol({ areas, elegida, alElegir, idDe, idPanel }) {
                 tabIndex={activa ? 0 : -1}
                 onClick={() => alElegir(i)}
                 style={sitioDe(giroDe(i))}
-                className={`min-h-11 cursor-pointer rounded-full border px-3.5 text-[0.8125rem] font-bold tracking-[0.08em] uppercase @min-[34rem]:pointer-events-auto @min-[34rem]:absolute @min-[34rem]:top-(--y) @min-[34rem]:left-(--x) @min-[34rem]:-translate-1/2 ${
+                className={`hundible min-h-11 cursor-pointer rounded-full border px-3.5 text-[0.8125rem] font-bold tracking-[0.08em] uppercase @min-[34rem]:pointer-events-auto @min-[34rem]:absolute @min-[34rem]:top-(--y) @min-[34rem]:left-(--x) @min-[34rem]:-translate-1/2 ${
                   activa
                     ? 'border-oro bg-oro text-sumi'
                     : 'border-piedra bg-sumi text-washi hover:border-oro'
@@ -144,7 +139,7 @@ function Sol({ areas, elegida, alElegir, idDe, idPanel }) {
               >
                 {AREAS[area]?.[idioma]}
                 {profundidad > 0 && (
-                  <span className="sr-only">{t.nivel(profundidad)}</span>
+                  <span className="sr-only">{t.nivelLlama(profundidad)}</span>
                 )}
               </button>
             )

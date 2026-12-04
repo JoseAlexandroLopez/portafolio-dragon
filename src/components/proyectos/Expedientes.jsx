@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { AREAS } from '../../data/proyectos'
 import { rutaProyecto } from '../../data/secciones'
+import { TEXTOS } from '../../i18n/textos'
 import { enIdioma } from '../../lib/enIdioma'
 import { useProyectos } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
+import Aparece from '../Aparece'
 import Boton from '../Boton'
 import EstadoError from '../estados/EstadoError'
 import EstadoVacio from '../estados/EstadoVacio'
@@ -15,17 +17,12 @@ import EnlacesExpediente from './EnlacesExpediente'
 import FichaExpediente from './FichaExpediente'
 import Stack from './Stack'
 
-const TEXTOS = {
-  es: { filtrar: 'Filtrar por área', todos: 'Todos', abrir: 'Abrir expediente' },
-  en: { filtrar: 'Filter by area', todos: 'All', abrir: 'Open case file' },
-}
-
 // Filtro y carta que dejaste, para volver a lo mismo al salir de un expediente.
 const recuerdo = { area: null, slug: null }
 
 function Filtros({ areas, activa, alFiltrar }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().proyectos
   const opciones = [null, ...areas]
 
   return (
@@ -36,7 +33,7 @@ function Filtros({ areas, activa, alFiltrar }) {
           type="button"
           aria-pressed={area === activa}
           onClick={() => alFiltrar(area)}
-          className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-bold transition-colors ${
+          className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-bold hundible ${
             area === activa
               ? 'border-sumi bg-sumi text-washi'
               : 'border-piedra hover:border-bermellon-osc'
@@ -64,7 +61,7 @@ function Resumen({ proyecto }) {
       {proyecto.stack.length > 0 && <Stack stack={proyecto.stack} />}
       <div className="flex flex-wrap gap-2.5">
         <Boton to={rutaProyecto(proyecto.slug)}>
-          {TEXTOS[idioma].abrir} <Icono nombre="siguiente" />
+          {TEXTOS[idioma].proyectos.abrir} <Icono nombre="siguiente" />
         </Boton>
         <EnlacesExpediente
           proyecto={proyecto}
@@ -77,6 +74,8 @@ function Resumen({ proyecto }) {
 }
 
 function Lista({ proyectos }) {
+  const idioma = useIdioma()
+  const t = useTextos().proyectos
   const [area, setArea] = useState(recuerdo.area)
   const [slug, setSlug] = useState(recuerdo.slug)
 
@@ -114,10 +113,18 @@ function Lista({ proyectos }) {
         elegido={elegido}
         alElegir={elegir}
       />
-      <Resumen
-        key={visibles[elegido].id}
-        proyecto={visibles[elegido]}
-      />
+      {/* Va fuera de la baraja, que se crea de nuevo con cada filtro: así también se
+          anuncia lo que quedó al filtrar. */}
+      <p aria-live="polite" className="sr-only">
+        {t.expediente} {elegido + 1} {t.de} {visibles.length}:{' '}
+        {enIdioma(visibles[elegido], 'titulo', idioma)}
+      </p>
+      <Aparece>
+        <Resumen
+          key={visibles[elegido].id}
+          proyecto={visibles[elegido]}
+        />
+      </Aparece>
     </div>
   )
 }

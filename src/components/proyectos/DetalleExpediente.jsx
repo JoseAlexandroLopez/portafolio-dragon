@@ -1,35 +1,14 @@
 import * as m from 'motion/react-m'
+import { TEXTOS } from '../../i18n/textos'
 import { enIdioma } from '../../lib/enIdioma'
 import { urlArchivo } from '../../lib/urlArchivo'
 import { useIdioma } from '../../lib/useIdioma'
+import Aparece from '../Aparece'
 import ImagenRayas from '../ImagenRayas'
 import Movimiento from '../Movimiento'
 import EnlacesExpediente from './EnlacesExpediente'
 import FichaExpediente from './FichaExpediente'
 import Stack from './Stack'
-
-const TEXTOS = {
-  es: {
-    portada: '[portada]',
-    problema: 'Problema',
-    solucion: 'Solución',
-    resultado: 'Resultado',
-    stack: 'Stack',
-    galeria: 'Galería',
-    imagen: (titulo, n, total) => `${titulo}, imagen ${n} de ${total}`,
-    ampliar: (texto) => `Ver en grande: ${texto} (se abre en otra pestaña)`,
-  },
-  en: {
-    portada: '[cover]',
-    problema: 'Problem',
-    solucion: 'Solution',
-    resultado: 'Result',
-    stack: 'Stack',
-    galeria: 'Gallery',
-    imagen: (titulo, n, total) => `${titulo}, image ${n} of ${total}`,
-    ampliar: (texto) => `View full size: ${texto} (opens in a new tab)`,
-  },
-}
 
 const RESORTE = { type: 'spring', stiffness: 260, damping: 30 }
 
@@ -46,7 +25,7 @@ function Parte({ titulo, children }) {
 
 // Dos columnas si el espacio alcanza. Lo que no se llenó en el panel no sale.
 function Partes({ proyecto, idioma }) {
-  const t = TEXTOS[idioma]
+  const t = TEXTOS[idioma].proyectos
   const { stack } = proyecto
 
   return (
@@ -72,7 +51,7 @@ function Partes({ proyecto, idioma }) {
 
 // Cada imagen abre su versión grande en otra pestaña.
 function Galeria({ rutas, titulo, idioma }) {
-  const t = TEXTOS[idioma]
+  const t = TEXTOS[idioma].proyectos
 
   return (
     <section className="w-full">
@@ -82,22 +61,24 @@ function Galeria({ rutas, titulo, idioma }) {
           const url = urlArchivo('portadas', ruta)
           const texto = t.imagen(titulo, i + 1, rutas.length)
           return (
-            <li key={ruta}>
+            <Aparece como="li" key={ruta} espera={(i % 3) * 0.06}>
               <a
                 href={url}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={t.ampliar(texto)}
-                className="block rounded-xl"
+                className="hundible block rounded-xl"
               >
                 <ImagenRayas
                   src={url}
                   alt={texto}
                   texto={`[${i + 1}]`}
+                  ancho={640}
+                  alto={400}
                   className="aspect-16/10 rounded-xl"
                 />
               </a>
-            </li>
+            </Aparece>
           )
         })}
       </ul>
@@ -122,12 +103,14 @@ function DetalleExpediente({ proyecto }) {
             <m.div
               layoutId={`portada-${slug}`}
               transition={RESORTE}
-              className="aspect-16/10"
+              className="aspect-16/10 min-h-0"
             >
               <ImagenRayas
                 src={urlArchivo('portadas', portada)}
-                alt=""
-                texto={TEXTOS[idioma].portada}
+                alt={TEXTOS[idioma].proyectos.portada(titulo)}
+                texto={TEXTOS[idioma].falta.portada}
+                ancho={640}
+                alto={400}
                 className="size-full rounded-xl"
               />
             </m.div>

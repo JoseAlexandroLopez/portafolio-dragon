@@ -1,11 +1,7 @@
 import { AREAS, ESTADOS } from '../../data/proyectos'
+import { TEXTOS } from '../../i18n/textos'
 import { enIdioma } from '../../lib/enIdioma'
 import EtiquetaTipo from './EtiquetaTipo'
-
-const TEXTOS = {
-  es: { rol: 'Rol' },
-  en: { rol: 'Role' },
-}
 
 const CHIP =
   'rounded-full border px-3 py-1 text-[0.8125rem] leading-snug font-bold wrap-anywhere'
@@ -17,7 +13,7 @@ function FichaExpediente({ proyecto, idioma }) {
   const rol = enIdioma(proyecto, 'rol', idioma)
   const datos = [
     AREAS[area]?.[idioma],
-    rol && `${TEXTOS[idioma].rol}: ${rol}`,
+    rol && `${TEXTOS[idioma].proyectos.rol}: ${rol}`,
     anio,
     ESTADOS[estado]?.[idioma] ?? estado,
   ].filter(Boolean)

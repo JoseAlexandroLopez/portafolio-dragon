@@ -9,7 +9,7 @@ import CampoTexto from '../../../components/guarida/formulario/CampoTexto'
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import TarjetaExpediente from '../../../components/TarjetaExpediente'
 import { AREAS, ESTADOS, TIPOS } from '../../../data/proyectos'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { bilingue, opcion, slug, texto, url } from '../../../lib/esquemas'
 
 // MODELO PARA LAS DEMÁS SECCIONES: copia este archivo, cambia los datos

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { IDIOMA } from '../data/secciones'
+import { IDIOMA } from '../data/idiomaPanel'
 
 const PREGUNTA = {
   es: 'Tienes cambios sin guardar. ¿Quieres salir y perderlos?',

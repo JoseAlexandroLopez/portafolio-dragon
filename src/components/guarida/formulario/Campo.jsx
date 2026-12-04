@@ -22,7 +22,7 @@ function Campo({ id, etiqueta, ayuda, error, obligatorio, grupo, children }) {
       {error && (
         <p
           id={`${id}-error`}
-          className="border-l-2 border-bermellon pl-2 text-sm font-medium"
+          className="border-l-2 border-bermellon pl-2 text-sm font-bold"
         >
           {error}
         </p>

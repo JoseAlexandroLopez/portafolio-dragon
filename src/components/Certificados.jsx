@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { SECCIONES } from '../data/secciones'
-import { useIdioma } from '../lib/useIdioma'
+import { useAvisarVista } from '../lib/useEnVista'
+import { useTextos } from '../lib/useIdioma'
 import Bloque from './Bloque'
 import Esqueleto from './estados/Esqueleto'
 
@@ -9,8 +10,9 @@ const LibroSellos = lazy(() => import('./certificados/LibroSellos'))
 
 // Sección dentro de Trayectoria: /trayectoria#certificados
 function Certificados() {
-  const idioma = useIdioma()
-  const { ancla, icono, numero, nombre, titulo, papel } = SECCIONES.certificados
+  const { ancla, icono, numero, papel } = SECCIONES.certificados
+  const { nombre, titulo } = useTextos().secciones.certificados
+  useAvisarVista(ancla)
 
   return (
     <Bloque
@@ -18,8 +20,8 @@ function Certificados() {
       nivel="h2"
       icono={icono}
       numero={numero}
-      etiqueta={nombre[idioma]}
-      titulo={titulo[idioma]}
+      etiqueta={nombre}
+      titulo={titulo}
       papel={papel}
     >
       <Suspense fallback={<Esqueleto seccion="certificados" />}>

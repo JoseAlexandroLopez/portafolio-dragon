@@ -23,7 +23,7 @@ function Ventana({ titulo, cerrar, alCerrar, className = '', children }) {
       }}
       className="m-auto max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-[20px] border border-linea bg-sumi text-washi outline-none! backdrop:bg-sumi/85 motion-safe:animate-aparecer"
     >
-      <div className={`flex flex-col gap-3 p-4 ${className}`}>
+      <div className={`flex max-w-full flex-col gap-3 p-4 ${className}`}>
         <div className="flex items-center justify-between gap-3">
           <h2
             id={idTitulo}
@@ -35,7 +35,7 @@ function Ventana({ titulo, cerrar, alCerrar, className = '', children }) {
             type="button"
             aria-label={cerrar}
             onClick={() => ventana.current.close()}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-piedra transition-colors hover:border-bermellon"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-piedra hundible hover:border-bermellon"
           >
             <Icono nombre="cerrar" tamano={20} />
           </button>

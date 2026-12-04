@@ -1,3 +1,5 @@
+import { opciones } from '../i18n/textos'
+
 // Opciones fijas de las secciones. La clave es lo que se guarda en Supabase.
 // Las de proyectos están en proyectos.js.
 
@@ -9,12 +11,7 @@ export const NIVELES = {
   5: { es: '5 · Experto', en: '5 · Expert' },
 }
 
-export const TIPOS_TRAYECTORIA = {
-  estudio: { es: 'Estudio', en: 'Studies' },
-  trabajo: { es: 'Trabajo', en: 'Work' },
-  emprendimiento: { es: 'Emprendimiento', en: 'Venture' },
-  investigacion: { es: 'Investigación', en: 'Research' },
-}
+export const TIPOS_TRAYECTORIA = opciones('tiposTrayectoria')
 
 export const LUGARES_FOTO = {
   inicio: { es: 'Inicio', en: 'Home' },
@@ -22,11 +19,7 @@ export const LUGARES_FOTO = {
   hobbies: { es: 'Hobbies', en: 'Hobbies' },
 }
 
-export const TIPOS_OBRA = {
-  pintura: { es: 'Pintura', en: 'Painting' },
-  dibujo: { es: 'Dibujo', en: 'Drawing' },
-  foto: { es: 'Foto', en: 'Photo' },
-}
+export const TIPOS_OBRA = opciones('tiposObra')
 
 // Claves de iconos.js.
 export const ICONOS_HOBBY = {

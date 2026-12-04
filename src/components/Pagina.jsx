@@ -1,13 +1,15 @@
-import { useTituloPestana } from '../lib/useTituloPestana'
+import { usePestana } from '../lib/usePestana'
 import Bloque from './Bloque'
 
-// Primer bloque de cada página. También cambia el título de la pestaña.
+// Primer bloque de cada página. También cambia el título de la pestaña y la
+// descripción que leen los buscadores.
 function Pagina({
   titulo,
-  tituloPestana = `${titulo} · Alexandro López`,
+  pestana = `${titulo} · Alexandro López`,
+  descripcion,
   ...props
 }) {
-  useTituloPestana(tituloPestana)
+  usePestana(pestana, descripcion)
 
   return <Bloque titulo={titulo} {...props} />
 }

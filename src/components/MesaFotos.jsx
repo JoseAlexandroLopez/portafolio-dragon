@@ -4,7 +4,7 @@ import Esqueleto from './estados/Esqueleto'
 // Se descarga aparte: trae Supabase, que pesa, y la página no debe esperarlo.
 const MontonFotos = lazy(() => import('./MontonFotos'))
 
-// Mesa oscura con un montón de fotos. Se pasa a la siguiente tocando la foto,
+// Mesa oscura con un montón de fotos. Se pasan deslizando o tocando la de arriba,
 // con los botones o con las flechas del teclado.
 // "lugar" es una clave de LUGARES_FOTO.
 function MesaFotos({ lugar }) {

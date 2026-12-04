@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { contarSinLeer } from '../../lib/conteos'
+import { desplazarA } from '../../lib/desplazar'
+import { useFocoDePagina } from '../../lib/useFocoDePagina'
+import AnuncioPagina from '../AnuncioPagina'
 import SaltarAlContenido from '../SaltarAlContenido'
 import BarraLateral from './BarraLateral'
 
@@ -9,6 +12,7 @@ import BarraLateral from './BarraLateral'
 function LayoutGuarida() {
   const { pathname } = useLocation()
   const [sinLeer, setSinLeer] = useState(undefined)
+  useFocoDePagina(pathname)
 
   const recargarSinLeer = useCallback(() => {
     contarSinLeer().then(setSinLeer)
@@ -16,7 +20,7 @@ function LayoutGuarida() {
 
   // En cada cambio de página: vuelve arriba y actualiza los mensajes sin leer.
   useEffect(() => {
-    window.scrollTo(0, 0)
+    desplazarA(0)
     recargarSinLeer()
   }, [pathname, recargarSinLeer])
 
@@ -31,6 +35,7 @@ function LayoutGuarida() {
       >
         <Outlet context={{ sinLeer, recargarSinLeer }} />
       </main>
+      <AnuncioPagina />
     </div>
   )
 }

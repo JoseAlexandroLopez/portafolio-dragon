@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { FLOX } from '../../data/flox'
 import { idTikTok } from '../../lib/tiktok'
 import { useVideos } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import Deslizador from '../Deslizador'
 import EstadoError from '../estados/EstadoError'
 import EstadoVacio from '../estados/EstadoVacio'
@@ -10,28 +9,13 @@ import Esqueleto from '../estados/Esqueleto'
 import TarjetaVideo from '../TarjetaVideo'
 import VisorVideo from './VisorVideo'
 
-const TEXTOS = {
-  es: {
-    reproducir: 'Reproducir video: ',
-    nueva: ' (se abre en TikTok, en otra pestaña)',
-    anterior: 'Videos anteriores',
-    siguiente: 'Videos siguientes',
-  },
-  en: {
-    reproducir: 'Play video: ',
-    nueva: ' (opens on TikTok, in a new tab)',
-    anterior: 'Previous videos',
-    siguiente: 'Next videos',
-  },
-}
-
 // Cubre toda la tarjeta: se puede tocar en cualquier parte.
 const CUBRE =
   'cursor-pointer text-left outline-none! after:absolute after:inset-0'
 
 // Abre el visor. Si el enlace no trae el número del video, lleva a TikTok.
 function Accion({ video, alAbrir, children }) {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().flox.videos
 
   if (idTikTok(video.url)) {
     return (
@@ -51,13 +35,13 @@ function Accion({ video, alAbrir, children }) {
 
 function Galeria({ videos }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().flox.videos
   const [abierto, setAbierto] = useState(null)
 
   return (
     <>
       <Deslizador
-        intro={FLOX[idioma].videos.intro}
+        intro={t.intro}
         anterior={t.anterior}
         siguiente={t.siguiente}
       >

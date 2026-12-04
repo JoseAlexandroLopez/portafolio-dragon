@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { supabase } from '../../lib/supabase'
 import Boton from '../Boton'
 import Aviso from './Aviso'

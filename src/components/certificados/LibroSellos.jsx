@@ -1,28 +1,14 @@
 import { useId, useRef, useState } from 'react'
 import { enIdioma } from '../../lib/enIdioma'
 import { useCertificados } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import { useMovimientoReducido } from '../../lib/useMovimientoReducido'
+import Aparece from '../Aparece'
 import EstadoError from '../estados/EstadoError'
 import EstadoVacio from '../estados/EstadoVacio'
 import Esqueleto from '../estados/Esqueleto'
 import TarjetaCertificado from '../TarjetaCertificado'
 import Sello from './Sello'
-
-const TEXTOS = {
-  es: {
-    reunidos: (n) => `Sellos reunidos: ${n}`,
-    toca: 'Toca uno para abrirlo',
-    sellos: 'Sellos',
-    pendiente: 'Sello pendiente',
-  },
-  en: {
-    reunidos: (n) => `Seals collected: ${n}`,
-    toca: 'Tap one to open it',
-    sellos: 'Seals',
-    pendiente: 'Pending seal',
-  },
-}
 
 const COLORES = ['bermellon', 'sumi']
 const GIROS = ['rotate-0', '-rotate-5', 'rotate-4', '-rotate-3', 'rotate-5']
@@ -42,7 +28,7 @@ function pendientesDe(total) {
 // En la página izquierda, los sellos; en la derecha, el que está abierto.
 function Libro({ certificados }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().certificados
   const reducido = useMovimientoReducido()
   const id = useId()
   const idPanel = `${id}-panel`
@@ -50,13 +36,20 @@ function Libro({ certificados }) {
   const botones = useRef([])
   const panel = useRef(null)
   const [elegido, setElegido] = useState(0)
+  // Sube cada vez que se abre un sello: así cae también si ya estaba abierto.
+  const [aperturas, setAperturas] = useState(0)
   const total = certificados.length
   // Por si al actualizar los datos quedan menos.
   const abierto = elegido % total
   const certificado = certificados[abierto]
 
-  function alTocar(i) {
+  function abrir(i) {
     setElegido(i)
+    setAperturas(aperturas + 1)
+  }
+
+  function alTocar(i) {
+    abrir(i)
     // En el celular el detalle queda debajo: se acerca para que se vea.
     requestAnimationFrame(() =>
       panel.current?.scrollIntoView({
@@ -75,7 +68,7 @@ function Libro({ certificados }) {
 
     evento.preventDefault()
     i = (i + total) % total
-    setElegido(i)
+    abrir(i)
     botones.current[i].focus()
   }
 
@@ -85,7 +78,7 @@ function Libro({ certificados }) {
         {t.reunidos(total)}
         {total > 1 && ` · ${t.toca}`}
       </p>
-      <div className="mt-5 grid grid-cols-1 rounded-2xl border-2 border-sumi bg-washi-2 xl:grid-cols-[1.15fr_1fr]">
+      <Aparece className="mt-5 grid grid-cols-1 rounded-2xl border-2 border-sumi bg-washi-2 xl:grid-cols-[1.15fr_1fr]">
         <div className="grid content-start grid-cols-3 gap-x-3 gap-y-6 border-b-2 border-dashed border-sumi/25 px-4 py-7 sm:gap-x-6 sm:p-9 xl:border-r-2 xl:border-b-0">
           <div
             role="tablist"
@@ -113,7 +106,7 @@ function Libro({ certificados }) {
                   <Sello
                     siglas={fila.siglas}
                     color={enVuelta(COLORES, i)}
-                    className={`w-19 outline-3 outline-offset-3 transition-transform group-hover:scale-105 sm:w-22 ${enVuelta(GIROS, i)} ${
+                    className={`w-19 outline-3 outline-offset-3 transition-transform motion-safe:group-hover:scale-105 motion-safe:group-active:scale-95 sm:w-22 ${enVuelta(GIROS, i)} ${
                       activo ? 'outline-bermellon-osc' : 'outline-transparent'
                     }`}
                   />
@@ -133,7 +126,7 @@ function Libro({ certificados }) {
               aria-hidden="true"
               className="flex flex-col items-center gap-3 p-1 text-center text-[0.8125rem] leading-snug text-piedra"
             >
-              <span className="flex aspect-square w-19 items-center justify-center rounded-[11%] border-2 border-dashed border-niebla font-titulo text-[1.75rem] sm:w-22">
+              <span className="flex aspect-square w-19 items-center justify-center rounded-[11%] border-2 border-dashed border-niebla font-titulo text-[1.75rem] font-semibold sm:w-22">
                 +
               </span>
               {t.pendiente}
@@ -146,17 +139,18 @@ function Libro({ certificados }) {
           role="tabpanel"
           tabIndex={0}
           aria-labelledby={idDe(abierto)}
-          className="min-w-0 scroll-mt-24 scroll-mb-20 rounded-xl px-5 py-7 sm:p-9 md:scroll-mb-4"
+          className="min-w-0 scroll-mt-24 scroll-mb-20 rounded-xl px-5 py-7 sm:p-9 lg:scroll-mb-4"
         >
           <TarjetaCertificado
-            key={certificado.id}
+            key={aperturas}
+            selloLuego={aperturas === 0}
             certificado={certificado}
             idioma={idioma}
             numero={dosCifras(abierto + 1)}
             color={enVuelta(COLORES, abierto)}
           />
         </div>
-      </div>
+      </Aparece>
     </div>
   )
 }

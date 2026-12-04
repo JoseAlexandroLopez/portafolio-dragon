@@ -14,7 +14,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import Icono from '../Icono'
 
 const TEXTOS = {

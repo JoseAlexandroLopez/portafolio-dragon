@@ -1,7 +1,8 @@
+import { TEXTOS } from '../i18n/textos'
+
 // Fechas en texto, completas o no: '2021', '2026-11' o '2026-03-10'.
 
 const REGION = { es: 'es-PE', en: 'en-US' }
-const HOY = { es: 'hoy', en: 'today' }
 
 export function esFechaValida(fecha) {
   const partes = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(fecha)
@@ -38,7 +39,7 @@ export function periodoLegible(inicio, fin, idioma) {
   const desde = fechaLegible(inicio, idioma)
   if (!desde) return fechaLegible(fin, idioma)
   if (inicio === fin) return desde
-  return `${desde} – ${fin ? fechaLegible(fin, idioma) : HOY[idioma]}`
+  return `${desde} – ${fin ? fechaLegible(fin, idioma) : TEXTOS[idioma].comunes.hoy}`
 }
 
 // Fecha y hora de un registro de Supabase, en la hora de quien mira.

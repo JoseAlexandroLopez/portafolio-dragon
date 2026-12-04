@@ -1,22 +1,8 @@
 import { Link } from 'react-router'
 import { AREAS } from '../data/proyectos'
+import { TEXTOS } from '../i18n/textos'
 import { enIdioma } from '../lib/enIdioma'
 import Icono from './Icono'
-
-const TEXTOS = {
-  es: {
-    titulo: '[título]',
-    nivel: (n) => `Nivel ${n} de 5`,
-    herramientas: 'Herramientas',
-    proyecto: 'Lo apliqué en',
-  },
-  en: {
-    titulo: '[title]',
-    nivel: (n) => `Level ${n} of 5`,
-    herramientas: 'Tools',
-    proyecto: 'I applied it in',
-  },
-}
 
 const ROTULO =
   'mt-7 mb-2.5 text-xs font-bold tracking-[0.24em] text-niebla uppercase'
@@ -27,8 +13,8 @@ function Descripcion({ habilidad, idioma }) {
   return (
     <>
       {habilidad.profundidad && (
-        <p className="mt-1 text-sm text-niebla">
-          {TEXTOS[idioma].nivel(habilidad.profundidad)}
+        <p className="mt-1 font-texto text-sm text-niebla">
+          {TEXTOS[idioma].habilidades.nivel(habilidad.profundidad)}
         </p>
       )}
       {texto && (
@@ -45,7 +31,7 @@ function Proyecto({ nombre, ruta }) {
 
   if (!ruta) return <p className={clases}>{nombre}</p>
   return (
-    <Link to={ruta} className={`${clases} transition-colors hover:border-oro`}>
+    <Link to={ruta} className={`${clases} hundible hover:border-oro`}>
       <span className="min-w-0">{nombre}</span>
       <Icono nombre="siguiente" className="text-bermellon" />
     </Link>
@@ -62,12 +48,12 @@ function TarjetaHabilidad({
   rotulo,
   nivel: Titulo = 'h3',
 }) {
-  const t = TEXTOS[idioma]
+  const t = TEXTOS[idioma].habilidades
   const Subtitulo = Titulo === 'h2' ? 'h3' : 'h4'
   const [primera] = habilidades
   const varias = habilidades.length > 1
   const area = AREAS[primera.area]?.[idioma]
-  const nombrar = (h) => enIdioma(h, 'titulo', idioma) || t.titulo
+  const nombrar = (h) => enIdioma(h, 'titulo', idioma) || TEXTOS[idioma].falta.titulo
   const herramientas = [...new Set(habilidades.flatMap((h) => h.herramientas))]
 
   return (
@@ -94,7 +80,7 @@ function TarjetaHabilidad({
       )}
       {herramientas.length > 0 && (
         <>
-          <p className={ROTULO}>{t.herramientas}</p>
+          <Subtitulo className={ROTULO}>{t.herramientas}</Subtitulo>
           <ul className="flex flex-wrap gap-2">
             {herramientas.map((herramienta) => (
               <li
@@ -109,7 +95,7 @@ function TarjetaHabilidad({
       )}
       {proyectos.length > 0 && (
         <>
-          <p className={ROTULO}>{t.proyecto}</p>
+          <Subtitulo className={ROTULO}>{t.proyecto}</Subtitulo>
           <div className="flex flex-col gap-2">
             {proyectos.map(({ clave, nombre, ruta }) => (
               <Proyecto key={clave} nombre={nombre} ruta={ruta} />

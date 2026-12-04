@@ -5,7 +5,7 @@ import Aviso from '../../components/guarida/Aviso'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
 import Icono from '../../components/Icono'
 import { RUTAS_GUARIDA, SECCIONES_PANEL } from '../../data/guarida'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { contarFilas } from '../../lib/conteos'
 
 const TEXTOS = {

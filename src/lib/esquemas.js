@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IDIOMA } from '../data/secciones'
+import { IDIOMA } from '../data/idiomaPanel'
 import { esFechaValida } from './fechas'
 
 // Reglas de validación que comparten los formularios del panel.

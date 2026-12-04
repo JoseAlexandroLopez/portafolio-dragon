@@ -1,4 +1,4 @@
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import Boton from '../Boton'
 import Aviso from './Aviso'
 

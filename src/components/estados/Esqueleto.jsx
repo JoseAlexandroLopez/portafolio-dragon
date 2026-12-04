@@ -1,6 +1,4 @@
-import { useIdioma } from '../../lib/useIdioma'
-
-const CARGANDO = { es: 'Cargando…', en: 'Loading…' }
+import { useTextos } from '../../lib/useIdioma'
 
 // Usa el color del texto muy suave: sirve sobre sumi y sobre washi.
 function Pieza({ className }) {
@@ -201,7 +199,38 @@ function Carta() {
   )
 }
 
+// Texto a un lado y una figura al otro: Inicio y FLOX.
+function Portada({ figura }) {
+  return (
+    <div className="grid w-full max-w-7xl gap-10 lg:grid-cols-2">
+      <div className="flex flex-col gap-8">
+        <Lineas anchos={['w-full', 'w-11/12', 'w-3/4']} />
+        <div className="flex flex-wrap gap-3.5">
+          <Pieza className="h-11 w-44 rounded-lg" />
+          <Pieza className="h-11 w-36 rounded-lg" />
+        </div>
+      </div>
+      <Pieza className={`w-full ${figura}`} />
+    </div>
+  )
+}
+
+// Los enlaces a un lado y la carta al otro.
+function Contacto() {
+  return (
+    <div className="grid w-full max-w-7xl gap-12 xl:grid-cols-2 xl:gap-16">
+      <Ajustes />
+      <Carta />
+    </div>
+  )
+}
+
 const FORMAS = {
+  inicio: <Portada figura="aspect-square max-w-80 rounded-full" />,
+  flox: <Portada figura="h-96 max-w-xl rounded-[20px]" />,
+  fueraDelCodigo: <Hobbies />,
+  contacto: <Contacto />,
+  noEncontrada: <Lineas anchos={['w-2/3', 'w-1/2']} />,
   proyectos: <Proyectos />,
   proyecto: <Expediente />,
   habilidades: <Habilidades />,
@@ -218,11 +247,11 @@ const FORMAS = {
 
 // Silueta de la sección mientras carga. "seccion" es una clave de FORMAS.
 function Esqueleto({ seccion }) {
-  const idioma = useIdioma()
+  const t = useTextos().comunes
 
   return (
     <div role="status" className="w-full">
-      <span className="sr-only">{CARGANDO[idioma]}</span>
+      <span className="sr-only">{t.cargando}</span>
       <div aria-hidden="true" className="motion-safe:animate-pulse">
         {FORMAS[seccion]}
       </div>

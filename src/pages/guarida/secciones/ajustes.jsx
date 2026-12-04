@@ -2,7 +2,7 @@ import { z } from 'zod'
 import CampoTexto from '../../../components/guarida/formulario/CampoTexto'
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import { REDES } from '../../../data/opciones'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { correo, url } from '../../../lib/esquemas'
 
 const TEXTOS = {

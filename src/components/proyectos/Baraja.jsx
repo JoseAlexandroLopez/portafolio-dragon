@@ -9,28 +9,9 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { rutaProyecto } from '../../data/secciones'
 import { enIdioma } from '../../lib/enIdioma'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import Icono from '../Icono'
 import TarjetaExpediente from '../TarjetaExpediente'
-
-const TEXTOS = {
-  es: {
-    baraja: 'Baraja de expedientes',
-    abrir: 'Abrir expediente',
-    expediente: 'Expediente',
-    de: 'de',
-    anterior: 'Expediente anterior',
-    siguiente: 'Expediente siguiente',
-  },
-  en: {
-    baraja: 'Deck of case files',
-    abrir: 'Open case file',
-    expediente: 'Case file',
-    de: 'of',
-    anterior: 'Previous case file',
-    siguiente: 'Next case file',
-  },
-}
 
 // Fórmulas de la baraja. "off" es la distancia de cada carta a la del frente.
 const PASO = 205
@@ -65,11 +46,12 @@ function Carta({ indice, posicion, children }) {
   )
 }
 
+// El aro claro separa el foco de las cartas oscuras que quedan debajo.
 function Flecha({ icono, className, ...props }) {
   return (
     <button
       type="button"
-      className={`flex size-13 cursor-pointer items-center justify-center rounded-full border transition-colors aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:absolute md:top-47.5 ${className}`}
+      className={`flex size-13 cursor-pointer items-center justify-center rounded-full border hundible apagable ring-washi focus-visible:ring-2 aria-disabled:cursor-not-allowed xl:absolute xl:top-47.5 ${className}`}
       {...props}
     >
       <Icono nombre={icono} tamano={22} />
@@ -96,7 +78,7 @@ function PortadaViajera({ slug, children }) {
 // una carta de los lados. Tocar la del frente abre su expediente.
 function Baraja({ proyectos, elegido, alElegir }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().proyectos
   const total = proyectos.length
   const reducido = useReducedMotion()
   const posicion = useMotionValue(elegido)
@@ -104,7 +86,6 @@ function Baraja({ proyectos, elegido, alElegir }) {
   const enlaces = useRef([])
   const inicio = useRef(elegido)
   const arrastrada = useRef(false)
-  const titulo = enIdioma(proyectos[elegido], 'titulo', idioma)
 
   useEffect(() => {
     if (posicion.get() === elegido) return
@@ -223,27 +204,27 @@ function Baraja({ proyectos, elegido, alElegir }) {
       </m.div>
 
       {total > 1 && (
-        <div className="mt-2 flex items-center justify-between gap-4 md:justify-center">
+        <div className="mt-2 flex items-center justify-between gap-4 sm:justify-center sm:gap-8">
           <Flecha
             icono="anterior"
             aria-label={t.anterior}
             aria-disabled={elegido === 0}
             onClick={() => irA(elegido - 1)}
-            className="border-sumi bg-washi hover:border-bermellon-osc md:left-0"
+            className="border-sumi bg-washi hover:border-bermellon-osc xl:left-0"
           />
+          {/* Expedientes lo dice en voz alta. */}
           <p
-            aria-live="polite"
+            aria-hidden="true"
             className="text-center font-titulo text-sm font-bold tracking-[0.16em] uppercase"
           >
             {t.expediente} {elegido + 1} {t.de} {total}
-            <span className="sr-only">: {titulo}</span>
           </p>
           <Flecha
             icono="siguiente"
             aria-label={t.siguiente}
             aria-disabled={elegido === total - 1}
             onClick={() => irA(elegido + 1)}
-            className="border-transparent bg-bermellon text-sumi hover:bg-oro md:right-0"
+            className="border-transparent bg-bermellon text-sumi hover:bg-oro xl:right-0"
           />
         </div>
       )}

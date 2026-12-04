@@ -1,4 +1,4 @@
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 
 const TEXTO = { es: 'Un momento…', en: 'One moment…' }
 

@@ -1,29 +1,10 @@
+import { TEXTOS } from '../i18n/textos'
 import { enIdioma } from '../lib/enIdioma'
 import { fechaLegible } from '../lib/fechas'
 import { urlArchivo } from '../lib/urlArchivo'
+import { useEnPantalla } from '../lib/useEnPantalla'
 import Sello from './certificados/Sello'
 import EnlaceExterno from './EnlaceExterno'
-
-const TEXTOS = {
-  es: {
-    falta: '[nombre]',
-    sello: 'Sello',
-    institucion: 'Institución',
-    fecha: 'Fecha',
-    credencial: 'ID de la credencial',
-    pdf: 'Ver certificado (PDF)',
-    verificar: 'Verificar',
-  },
-  en: {
-    falta: '[name]',
-    sello: 'Seal',
-    institucion: 'Institution',
-    fecha: 'Date',
-    credencial: 'Credential ID',
-    pdf: 'View certificate (PDF)',
-    verificar: 'Verify',
-  },
-}
 
 function Dato({ nombre, valor }) {
   if (!valor) return null
@@ -35,6 +16,27 @@ function Dato({ nombre, valor }) {
   )
 }
 
+// Cae cuando ya está a la vista: en el celular, el detalle queda más abajo.
+// Con "luego" espera a que el libro termine de aparecer.
+function SelloQueCae({ luego, ...props }) {
+  const [marco, vista] = useEnPantalla(0.9)
+
+  return (
+    <span ref={marco} className="m-1 block self-start">
+      <Sello
+        className={`w-33 -rotate-4 ${
+          !vista
+            ? 'motion-safe:opacity-0'
+            : luego
+              ? 'motion-safe:animate-sello-luego'
+              : 'motion-safe:animate-sello'
+        }`}
+        {...props}
+      />
+    </span>
+  )
+}
+
 // Detalle de un sello, sobre papel. Lo que no se llenó en el panel no sale.
 // "numero" es su puesto en el libro: '01'.
 function TarjetaCertificado({
@@ -42,9 +44,10 @@ function TarjetaCertificado({
   idioma,
   numero,
   color,
+  selloLuego = false,
   nivel: Titulo = 'h3',
 }) {
-  const t = TEXTOS[idioma]
+  const t = TEXTOS[idioma].certificados
   const {
     siglas,
     institucion,
@@ -57,17 +60,13 @@ function TarjetaCertificado({
 
   return (
     <article className="flex w-full flex-wrap gap-x-7 gap-y-6">
-      <Sello
-        siglas={siglas}
-        color={color}
-        className="m-1 w-33 -rotate-4 self-start motion-safe:animate-sello"
-      />
+      <SelloQueCae siglas={siglas} color={color} luego={selloLuego} />
       <div className="min-w-0 flex-[1_1_13rem]">
         <p className="font-titulo text-xs font-bold tracking-[0.24em] text-bermellon-osc uppercase">
           {t.sello} {numero}
         </p>
         <Titulo className="mt-2 text-2xl leading-tight font-bold wrap-anywhere">
-          {enIdioma(certificado, 'nombre', idioma) || t.falta}
+          {enIdioma(certificado, 'nombre', idioma) || TEXTOS[idioma].falta.nombre}
         </Titulo>
         <dl className="mt-3.5 flex flex-col gap-1 leading-relaxed text-linea">
           <Dato nombre={t.institucion} valor={institucion} />

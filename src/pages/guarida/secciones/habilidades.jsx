@@ -8,7 +8,7 @@ import NombreRelacion from '../../../components/guarida/formulario/NombreRelacio
 import TarjetaHabilidad from '../../../components/TarjetaHabilidad'
 import { NIVELES } from '../../../data/opciones'
 import { AREAS } from '../../../data/proyectos'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { COMUNES } from '../../../data/textosPanel'
 import { bilingue, opcion, opcionNumero, texto } from '../../../lib/esquemas'
 

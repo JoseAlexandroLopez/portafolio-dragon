@@ -6,7 +6,7 @@ import BotonSalir from '../../components/guarida/BotonSalir'
 import Cargando from '../../components/guarida/Cargando'
 import MarcoGuarida from '../../components/guarida/MarcoGuarida'
 import { RUTAS_GUARIDA } from '../../data/guarida'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { supabase } from '../../lib/supabase'
 
 const TEXTOS = {
@@ -213,7 +213,7 @@ function Formulario() {
         noValidate
         className="flex w-full flex-col items-start gap-5"
       >
-        <label className="w-full font-medium">
+        <label className="w-full font-bold">
           {t.correo}
           <input
             ref={campo}

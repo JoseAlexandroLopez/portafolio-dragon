@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 const BASE =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-6 py-2 font-titulo font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-6 py-2 font-titulo font-semibold hundible disabled:cursor-not-allowed disabled:opacity-50'
 
 // El borde del secundario usa el color del texto: sirve sobre sumi y sobre washi.
 const VARIANTES = {

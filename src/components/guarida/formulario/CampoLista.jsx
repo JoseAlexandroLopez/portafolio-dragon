@@ -1,5 +1,5 @@
 import { useFormContext } from 'react-hook-form'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { CAJA, describir } from './ayudas'
 import Campo from './Campo'
 

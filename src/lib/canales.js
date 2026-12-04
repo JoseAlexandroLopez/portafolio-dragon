@@ -1,4 +1,5 @@
 import { CANALES } from '../data/contacto'
+import { TEXTOS } from '../i18n/textos'
 
 // Cómo se lee cada enlace. Si no se entiende, se muestra tal como está.
 const LECTURAS = {
@@ -7,8 +8,7 @@ const LECTURAS = {
   whatsapp: leerTelefono,
   github: (valor) =>
     new URL(valor).pathname.split('/').filter(Boolean).at(-1) ?? valor,
-  flox: (_, idioma) =>
-    idioma === 'en' ? 'Website and social media' : 'Sitio web y redes',
+  flox: (_, idioma) => TEXTOS[idioma].contacto.flox,
 }
 
 // https://wa.me/51999888777 -> +51 999 888 777

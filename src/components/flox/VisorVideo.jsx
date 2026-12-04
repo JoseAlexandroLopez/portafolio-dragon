@@ -1,22 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { enIdioma } from '../../lib/enIdioma'
 import { urlReproductor } from '../../lib/tiktok'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import EnlaceExterno from '../EnlaceExterno'
 import Ventana from '../Ventana'
-
-const TEXTOS = {
-  es: {
-    cerrar: 'Cerrar video',
-    cargando: 'Cargando el video de TikTok…',
-    enTikTok: 'Ver en TikTok',
-  },
-  en: {
-    cerrar: 'Close video',
-    cargando: 'Loading the TikTok video…',
-    enTikTok: 'Watch on TikTok',
-  },
-}
 
 const MS_TAB = 300 // lo que puede tardar el foco en moverse tras presionar Tab
 
@@ -51,8 +38,9 @@ function useEscTrasClic(marco) {
 // Ventana con el reproductor oficial de TikTok, que se carga recién al abrirla.
 function VisorVideo({ video, id, alCerrar }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().flox.videos
   const marco = useRef(null)
+  const [listo, setListo] = useState(false)
   const titulo = enIdioma(video, 'titulo', idioma)
   useEscTrasClic(marco)
 
@@ -64,13 +52,16 @@ function VisorVideo({ video, id, alCerrar }) {
       className="w-[calc(var(--ancho)+2rem)] [--ancho:max(12rem,min(24rem,100vw-3.5rem,(100dvh-11rem)*9/16))]"
     >
       <div className="rayas relative aspect-9/16 w-full overflow-hidden rounded-xl">
-        <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm">
-          {t.cargando}
-        </p>
+        {!listo && (
+          <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm">
+            {t.cargando}
+          </p>
+        )}
         <iframe
           ref={marco}
           src={urlReproductor(id)}
-          title={titulo}
+          title={t.reproductor(titulo)}
+          onLoad={() => setListo(true)}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           className="absolute inset-0 size-full"
         />

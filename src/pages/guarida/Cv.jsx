@@ -5,7 +5,7 @@ import BarraProgreso from '../../components/guarida/BarraProgreso'
 import EstadoCarga from '../../components/guarida/EstadoCarga'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
 import ZonaArchivo from '../../components/guarida/ZonaArchivo'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { ERRORES_SUBIDA } from '../../data/textosPanel'
 import { revisarCv, RUTA_CV, subirCv } from '../../lib/archivos'
 import { actualizar, leerAjustes } from '../../lib/registros'
@@ -119,7 +119,7 @@ function Cv({ titulo }) {
 
   return (
     <PaginaPanel titulo={titulo}>
-      <p role="status" className={listo ? 'font-medium text-oro' : 'sr-only'}>
+      <p role="status" className={listo ? 'font-bold text-oro' : 'sr-only'}>
         {listo && t.listo}
       </p>
       {fallo && (

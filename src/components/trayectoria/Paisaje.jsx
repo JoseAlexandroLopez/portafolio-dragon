@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ALTO, MARGEN, PASO, trazoSendero } from '../../lib/sendero'
+import { ALTO, largoDe } from '../../lib/sendero'
 
 const ANCHO_CERROS = 1200 // a partir de aquí el dibujo se repite
 const CIMAS =
@@ -8,62 +8,52 @@ const NIEVE =
   'M260 80 223 115 242 108 256 122 272 108 295 115ZM640 100 606 130 624 124 638 136 655 124 676 130ZM930 65 887 93 906 88 922 102 938 87 956 93Z'
 const CERROS =
   'M0 270 110 200 200 250 330 175 450 255 560 210 690 260 800 185 930 250 1060 205 1200 270V390H0Z'
-const ANDENES = [34, 64, 94] // líneas de los andenes, debajo del sendero
 
-// Montañas, sol y sendero, detrás de las etapas.
-// El sol sale al final del camino.
-function Paisaje({ total }) {
-  const cerros = useId()
-  const largo = (total - 1) * PASO
-  const sendero = trazoSendero(total)
-  const inicio = `calc((100% - ${largo}px) / 2)`
+// Fila de montañas que se repite. "velocidad" es cuánto se mueve por cada píxel
+// que avanza el dragón: las más lejanas, menos. La mueve Camino.
+function Montanas({ velocidad, largo, children }) {
+  const dibujo = useId()
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      <div
-        style={{ left: `calc((100% + ${largo}px) / 2 + 24px)` }}
-        className="absolute top-5 size-56 rounded-full bg-bermellon"
-      />
-      <svg className="absolute inset-0 size-full">
-        <defs>
-          <pattern
-            id={cerros}
-            width={ANCHO_CERROS}
-            height={ALTO}
-            patternUnits="userSpaceOnUse"
-          >
-            <path d={CIMAS} className="fill-sumi-2" />
-            <path d={NIEVE} className="fill-piedra" />
-            <path d={CERROS} className="fill-sumi-3" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${cerros})`} />
-      </svg>
-      <svg
-        style={{ left: inicio }}
-        width={largo}
-        height={ALTO}
-        fill="none"
-        className="absolute top-0 overflow-visible"
-      >
-        <path d={`${sendero} V ${ALTO} H ${-MARGEN} Z`} className="fill-linea" />
-        {ANDENES.map((baja) => (
-          <path
-            key={baja}
-            d={sendero}
-            transform={`translate(0 ${baja})`}
-            strokeWidth="2"
-            className="stroke-sumi-3"
-          />
-        ))}
-        <path
-          d={sendero}
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray="2 12"
-          className="stroke-washi"
+    <svg
+      data-velocidad={velocidad}
+      style={{ width: `calc(100% + ${largo * velocidad}px)` }}
+      className="absolute inset-y-0 left-0 h-full will-change-transform"
+    >
+      <defs>
+        <pattern
+          id={dibujo}
+          width={ANCHO_CERROS}
+          height={ALTO}
+          patternUnits="userSpaceOnUse"
+        >
+          {children}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${dibujo})`} />
+    </svg>
+  )
+}
+
+// El sol y las montañas, detrás del sendero. El sol sale al final del camino.
+function Paisaje({ total }) {
+  const largo = largoDe(total)
+
+  return (
+    <div aria-hidden="true">
+      <div data-pista className="absolute top-0 left-0 will-change-transform">
+        <div
+          style={{ left: largo + 24 }}
+          className="absolute top-5 size-56 rounded-full bg-bermellon"
         />
-      </svg>
+      </div>
+      <Montanas velocidad={0.35} largo={largo}>
+        <path d={CIMAS} className="fill-sumi-2" />
+        <path d={NIEVE} className="fill-piedra" />
+      </Montanas>
+      <Montanas velocidad={0.65} largo={largo}>
+        <path d={CERROS} className="fill-sumi-3" />
+      </Montanas>
     </div>
   )
 }

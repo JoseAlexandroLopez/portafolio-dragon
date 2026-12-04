@@ -4,17 +4,17 @@ import Boton from '../components/Boton'
 import Esqueleto from '../components/estados/Esqueleto'
 import Icono from '../components/Icono'
 import PaginaSeccion from '../components/PaginaSeccion'
-import { FUERA_DEL_CODIGO } from '../data/hobbies'
 import { SECCIONES } from '../data/secciones'
-import { useIdioma } from '../lib/useIdioma'
-import { TOTAL_SECRETOS, useSecretos } from '../lib/useSecretos'
+import { TOTAL_SECRETOS } from '../data/secretos'
+import { useTextos } from '../lib/useIdioma'
+import { useSecretos } from '../lib/useSecretos'
 
 // Se descargan aparte: traen Supabase, que pesa, y la página no debe esperarlo.
 const Hobbies = lazy(() => import('../components/hobbies/Hobbies'))
 const Galeria = lazy(() => import('../components/hobbies/Galeria'))
 
 function FueraDelCodigo() {
-  const t = FUERA_DEL_CODIGO[useIdioma()]
+  const t = useTextos().hobbies
   const hallados = useSecretos().length
 
   return (

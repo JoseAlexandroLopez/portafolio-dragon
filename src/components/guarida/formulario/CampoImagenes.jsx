@@ -1,5 +1,5 @@
 import { useController, useFormContext } from 'react-hook-form'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { subirImagen } from '../../../lib/archivos'
 import { urlDeRuta } from '../../../lib/urlArchivo'
 import ImagenRayas from '../../ImagenRayas'
@@ -56,6 +56,12 @@ function CampoImagenes({
     })
   }
 
+  // El botón desaparece: el foco pasa al recuadro para subir.
+  function quitarRuta(ruta) {
+    ponerRutas(rutas.filter((r) => r !== ruta))
+    document.getElementById(id).focus()
+  }
+
   const elementos = rutas.map((ruta, i) => ({
     id: ruta,
     nombre: varias ? t.imagen(i + 1) : etiqueta,
@@ -96,9 +102,7 @@ function CampoImagenes({
                   <button
                     type="button"
                     aria-label={`${t.quitar} ${elemento.nombre}`}
-                    onClick={() =>
-                      ponerRutas(rutas.filter((r) => r !== elemento.id))
-                    }
+                    onClick={() => quitarRuta(elemento.id)}
                     className="min-h-11 flex-1 cursor-pointer rounded-lg px-2 text-sm font-semibold hover:text-oro"
                   >
                     {t.quitar}

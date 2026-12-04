@@ -1,31 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { useIdioma } from '../../lib/useIdioma'
-import { SECRETOS } from '../../lib/useSecretos'
-import AvisoSecreto from '../AvisoSecreto'
+import { useTextos } from '../../lib/useIdioma'
 import Boton from '../Boton'
 import Sello from '../certificados/Sello'
-
-const TEXTOS = {
-  es: {
-    titulo: 'Mensaje entregado',
-    texto: (nombre, correo) =>
-      `Gracias, ${nombre}. El dragón ya lo trajo. Te respondo a ${correo}.`,
-    logro: 'Carta sellada',
-    otra: 'Escribir otra carta',
-  },
-  en: {
-    titulo: 'Message delivered',
-    texto: (nombre, correo) =>
-      `Thank you, ${nombre}. The dragon already brought it. I will answer to ${correo}.`,
-    logro: 'Letter sealed',
-    otra: 'Write another letter',
-  },
-}
 
 // La carta se vuelve un sobre cerrado con el sello AL.
 // Va encima del formulario, que guarda su sitio: así la página no salta.
 function CartaEntregada({ nombre, correo, alEscribirOtra }) {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().contacto.entregada
   const sobre = useRef(null)
   const titulo = useRef(null)
 
@@ -69,13 +50,9 @@ function CartaEntregada({ nombre, correo, alEscribirOtra }) {
           >
             {t.titulo}
           </h2>
-          <div
-            id="carta-entregada"
-            className="flex max-w-sm flex-col items-center gap-4"
-          >
-            <p className="wrap-anywhere">{t.texto(nombre, correo)}</p>
-            <AvisoSecreto frase={t.logro} numero={SECRETOS.sellar} />
-          </div>
+          <p id="carta-entregada" className="max-w-sm wrap-anywhere">
+            {t.texto(nombre, correo)}
+          </p>
           <Boton variante="borde" onClick={alEscribirOtra}>
             {t.otra}
           </Boton>

@@ -1,4 +1,4 @@
-import { IDIOMA } from './secciones'
+import { IDIOMA } from './idiomaPanel'
 
 // Textos que se repiten en varias pantallas del panel.
 

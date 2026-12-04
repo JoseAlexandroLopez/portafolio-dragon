@@ -7,16 +7,16 @@ import Lineas from '../components/flox/Lineas'
 import TarjetaFlox from '../components/flox/TarjetaFlox'
 import Icono from '../components/Icono'
 import PaginaSeccion from '../components/PaginaSeccion'
-import { ENLACES_FLOX, FLOX } from '../data/flox'
+import { ENLACES_FLOX } from '../data/flox'
 import { SECCIONES } from '../data/secciones'
-import { useIdioma } from '../lib/useIdioma'
+import { useTextos } from '../lib/useIdioma'
 
 // Se descargan aparte: traen Supabase, que pesa, y la página no debe esperarlo.
 const Videos = lazy(() => import('../components/flox/Videos'))
 const Demos = lazy(() => import('../components/flox/Demos'))
 
 function Flox() {
-  const t = FLOX[useIdioma()]
+  const t = useTextos().flox
 
   return (
     <>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { IDIOMA, SECCIONES } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
+import { SECCIONES } from '../../data/secciones'
 import Etiqueta from '../Etiqueta'
 
 const TEXTOS = {

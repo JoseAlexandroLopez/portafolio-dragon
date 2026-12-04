@@ -1,20 +1,15 @@
 import franja from '../../assets/flox-franja.svg'
 import logo from '../../assets/flox-logo-blanco.svg'
 import { ENLACES_FLOX, MARCA_FLOX } from '../../data/flox'
-import { useIdioma } from '../../lib/useIdioma'
+import { useTextos } from '../../lib/useIdioma'
 
 const { fondo, lema, paleta } = MARCA_FLOX
 const DIRECCION = ENLACES_FLOX.web.replace(/^https:\/\/|\/$/g, '')
 
-const NUEVA = {
-  es: '(se abre en otra pestaña)',
-  en: '(opens in a new tab)',
-}
-
 // Tarjeta con la marca de FLOX: logo, paleta y dirección de su web.
 function TarjetaFlox() {
-  const idioma = useIdioma()
-  const t = MARCA_FLOX[idioma]
+  const { comunes, flox } = useTextos()
+  const t = flox.tarjeta
 
   return (
     <div
@@ -46,7 +41,7 @@ function TarjetaFlox() {
       <div className="px-6 py-6">
         <p className="sr-only">{t.paleta}</p>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-3.5 min-[30rem]:grid-cols-3">
-          {paleta.map(({ hex, nombre }) => (
+          {paleta.map(({ id, hex }) => (
             <li key={hex} className="flex min-w-0 items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -54,7 +49,7 @@ function TarjetaFlox() {
                 className="size-9 shrink-0 rounded-lg border border-washi/50"
               />
               <span className="min-w-0 text-sm leading-tight">
-                <span className="block font-bold">{nombre[idioma]}</span>
+                <span className="block font-bold">{t.colores[id]}</span>
                 {hex}
               </span>
             </li>
@@ -70,7 +65,7 @@ function TarjetaFlox() {
       >
         <span className="min-w-0 wrap-anywhere">{DIRECCION}</span>
         <span aria-hidden="true">↗</span>
-        <span className="sr-only">{NUEVA[idioma]}</span>
+        <span className="sr-only">{comunes.pestana}</span>
       </a>
     </div>
   )

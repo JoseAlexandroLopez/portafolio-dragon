@@ -1,13 +1,9 @@
 import { AREAS } from '../data/proyectos'
+import { TEXTOS } from '../i18n/textos'
 import { enIdioma } from '../lib/enIdioma'
 import { urlArchivo } from '../lib/urlArchivo'
 import ImagenRayas from './ImagenRayas'
 import EtiquetaTipo from './proyectos/EtiquetaTipo'
-
-const FALTA = {
-  es: { titulo: '[título]', portada: '[portada]' },
-  en: { titulo: '[title]', portada: '[cover]' },
-}
 
 // Carta de un proyecto en la baraja. Si falta el inglés, muestra el español.
 // "envolver" recibe la portada y la devuelve dentro de otro elemento.
@@ -33,7 +29,9 @@ function TarjetaExpediente({
           <ImagenRayas
             src={urlArchivo('portadas', proyecto.portada_path)}
             alt=""
-            texto={FALTA[idioma].portada}
+            texto={TEXTOS[idioma].falta.portada}
+            ancho={220}
+            alto={170}
             className="size-full rounded-[10px]"
           />,
         )}
@@ -44,7 +42,7 @@ function TarjetaExpediente({
         />
       </div>
       <Titulo className="line-clamp-2 text-[22px] leading-[1.15] font-bold wrap-anywhere">
-        {enIdioma(proyecto, 'titulo', idioma) || FALTA[idioma].titulo}
+        {enIdioma(proyecto, 'titulo', idioma) || TEXTOS[idioma].falta.titulo}
       </Titulo>
       <p className="line-clamp-3 font-texto text-[13px] leading-normal wrap-anywhere">
         {enIdioma(proyecto, 'resumen', idioma)}

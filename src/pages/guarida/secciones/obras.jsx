@@ -6,7 +6,7 @@ import CampoTexto from '../../../components/guarida/formulario/CampoTexto'
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import TarjetaObra from '../../../components/TarjetaObra'
 import { TIPOS_OBRA } from '../../../data/opciones'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { COMUNES } from '../../../data/textosPanel'
 import { bilingue, imagenObligatoria, opcion, texto } from '../../../lib/esquemas'
 

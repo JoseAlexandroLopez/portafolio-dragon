@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router'
 import { RUTAS_GUARIDA, SECCIONES_PANEL } from '../../data/guarida'
-import { IDIOMA, SECCIONES } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
+import { SECCIONES } from '../../data/secciones'
 import Boton from '../Boton'
 import Icono from '../Icono'
 import BotonSalir from './BotonSalir'
@@ -58,7 +59,10 @@ function BarraLateral({ sinLeer }) {
   const [abierto, setAbierto] = useState(false)
 
   return (
-    <aside className="flex flex-col gap-6 border-linea bg-sumi px-4 py-4 max-lg:border-b lg:sticky lg:top-0 lg:h-svh lg:w-70 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:py-7">
+    <aside
+      aria-label={t.titulo}
+      className="flex flex-col gap-6 border-linea bg-sumi px-4 py-4 max-lg:border-b lg:sticky lg:top-0 lg:h-svh lg:w-70 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:py-7"
+    >
       <div className="flex items-center gap-3 px-2">
         <img
           src="/marca/isotipo-oscuro.svg"

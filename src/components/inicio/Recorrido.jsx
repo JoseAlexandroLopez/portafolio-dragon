@@ -1,27 +1,15 @@
+import { useRef } from 'react'
 import { Link } from 'react-router'
 import { RECORRIDO } from '../../data/inicio'
 import { SECCIONES } from '../../data/secciones'
-import { useIdioma } from '../../lib/useIdioma'
-import { TOTAL_SECRETOS, useSecretos } from '../../lib/useSecretos'
+import { TOTAL_SECRETOS } from '../../data/secretos'
+import { useTextos } from '../../lib/useIdioma'
+import { reiniciarSecretos, useLeyenda, useSecretos } from '../../lib/useSecretos'
+import Aparece from '../Aparece'
 import Bloque from '../Bloque'
+import Boton from '../Boton'
 import Icono from '../Icono'
-
-const TEXTOS = {
-  es: {
-    etiqueta: 'El recorrido',
-    titulo: 'Recorre al dragón, escama por escama.',
-    secretos: 'Secretos',
-    pregunta: (total) => `¿Encontraste los ${total}?`,
-    llevas: (n, total) => `Llevas ${n} de ${total}`,
-  },
-  en: {
-    etiqueta: 'The tour',
-    titulo: 'Walk the dragon, scale by scale.',
-    secretos: 'Secrets',
-    pregunta: (total) => `Did you find all ${total}?`,
-    llevas: (n, total) => `You have ${n} of ${total}`,
-  },
-}
+import Rombos from '../Rombos'
 
 const ESCAMA =
   'flex size-full items-center gap-4 border p-5 pb-7 font-titulo leading-tight [clip-path:polygon(0_0,100%_0,100%_72%,86%_100%,0_100%)] min-[30rem]:flex-col min-[30rem]:items-start min-[30rem]:gap-3.5 min-[30rem]:p-6 min-[30rem]:pb-8'
@@ -42,16 +30,27 @@ const COLORES = {
     caja: 'border-dashed border-oro',
     icono: 'text-oro',
     rotulo: 'text-oro',
+    nota: 'text-niebla',
+  },
+  leyenda: {
+    caja: 'border-oro bg-oro text-sumi [--foco:var(--color-sumi)]',
+    icono: '',
+    rotulo: '',
+    nota: '',
   },
 }
 
 // Con "ruta" es un enlace.
-function Escama({ ruta, icono, rotulo, titulo, nota, color }) {
+function Escama({ ruta, icono, rotulo, titulo, nota, color, children }) {
   const estilos = COLORES[color]
   const clases = `${ESCAMA} ${estilos.caja}`
   const contenido = (
     <>
-      <Icono nombre={icono} tamano={34} className={estilos.icono} />
+      <Icono
+        nombre={icono}
+        tamano={34}
+        className={`transition-[scale] duration-120 ease-out motion-safe:group-active:scale-85 ${estilos.icono}`}
+      />
       <span className="flex min-w-0 flex-col gap-1.5">
         <span
           className={`text-xs font-bold tracking-[0.2em] uppercase ${estilos.rotulo}`}
@@ -59,24 +58,68 @@ function Escama({ ruta, icono, rotulo, titulo, nota, color }) {
           {rotulo}
         </span>
         <span className="text-[1.1875rem] font-bold">{titulo}</span>
-        {nota && <span className="text-sm text-niebla">{nota}</span>}
+        {nota && (
+          <span className={`font-texto text-sm ${estilos.nota}`}>{nota}</span>
+        )}
+        {children}
       </span>
     </>
   )
 
   if (!ruta) return <div className={clases}>{contenido}</div>
   return (
-    <Link to={ruta} className={`${clases} -outline-offset-6! transition-colors`}>
+    <Link
+      to={ruta}
+      className={`${clases} group -outline-offset-6! transition-colors`}
+    >
       {contenido}
     </Link>
   )
 }
 
+// Cuántos secretos se encontraron. Con todos, se pueden reiniciar.
+function EscamaSecretos() {
+  const t = useTextos().secretos.tarjeta
+  const hallados = useSecretos().length
+  const leyenda = useLeyenda()
+  const marco = useRef(null)
+
+  function reiniciar() {
+    reiniciarSecretos()
+    // El botón desaparece: el foco se queda en la tarjeta.
+    marco.current.focus({ preventScroll: true })
+  }
+
+  return (
+    <div ref={marco} tabIndex={-1} className="size-full">
+      <Escama
+        icono="ojo"
+        rotulo={leyenda ? t.leyenda : t.rotulo}
+        titulo={(leyenda ? t.todos : t.pregunta)(TOTAL_SECRETOS)}
+        nota={t.llevas(hallados, TOTAL_SECRETOS)}
+        color={leyenda ? 'leyenda' : 'oro'}
+      >
+        <span className={`mt-1.5 ${leyenda ? '' : 'text-oro'}`}>
+          <Rombos />
+        </span>
+        {leyenda && (
+          <Boton
+            variante="oscuro"
+            onClick={reiniciar}
+            className="mt-2 self-start px-4 text-sm"
+          >
+            {t.reiniciar}
+          </Boton>
+        )}
+      </Escama>
+    </div>
+  )
+}
+
 // Una escama por sección y, al final, los secretos encontrados.
 function Recorrido() {
-  const idioma = useIdioma()
-  const t = TEXTOS[idioma]
-  const hallados = useSecretos().length
+  const textos = useTextos()
+  const t = textos.inicio.recorrido
 
   return (
     <Bloque
@@ -86,29 +129,23 @@ function Recorrido() {
       titulo={t.titulo}
     >
       <ul className="grid w-full max-w-7xl grid-cols-1 gap-4 min-[30rem]:grid-cols-2 xl:grid-cols-4">
-        {RECORRIDO.map(({ id, titulo }, i) => {
-          const { ruta, icono, numero, nombre } = SECCIONES[id]
+        {RECORRIDO.map((id, i) => {
+          const { ruta, icono, numero } = SECCIONES[id]
           return (
-            <li key={id}>
+            <Aparece como="li" key={id} espera={(i % 4) * 0.06}>
               <Escama
                 ruta={ruta}
                 icono={icono}
-                rotulo={`${numero} · ${nombre[idioma]}`}
-                titulo={titulo[idioma]}
+                rotulo={`${numero} · ${textos.secciones[id].nombre}`}
+                titulo={t.escamas[id]}
                 color={i === 0 ? 'bermellon' : 'sumi'}
               />
-            </li>
+            </Aparece>
           )
         })}
-        <li>
-          <Escama
-            icono="ojo"
-            rotulo={t.secretos}
-            titulo={t.pregunta(TOTAL_SECRETOS)}
-            nota={t.llevas(hallados, TOTAL_SECRETOS)}
-            color="oro"
-          />
-        </li>
+        <Aparece como="li" espera={(RECORRIDO.length % 4) * 0.06}>
+          <EscamaSecretos />
+        </Aparece>
       </ul>
     </Bloque>
   )

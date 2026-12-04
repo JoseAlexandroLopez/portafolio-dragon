@@ -2,7 +2,8 @@ import { useId, useState } from 'react'
 import { rutaProyecto } from '../data/secciones'
 import { enIdioma } from '../lib/enIdioma'
 import { useHabilidades } from '../lib/useDatos'
-import { useIdioma } from '../lib/useIdioma'
+import { useIdioma, useTextos } from '../lib/useIdioma'
+import Aparece from './Aparece'
 import Boton from './Boton'
 import EstadoError from './estados/EstadoError'
 import EstadoVacio from './estados/EstadoVacio'
@@ -10,11 +11,6 @@ import Esqueleto from './estados/Esqueleto'
 import Icono from './Icono'
 import Sol from './Sol'
 import TarjetaHabilidad from './TarjetaHabilidad'
-
-const TEXTOS = {
-  es: { anterior: 'Anterior', siguiente: 'Siguiente' },
-  en: { anterior: 'Previous', siguiente: 'Next' },
-}
 
 // Una llama por área, en el orden del panel. Si un área tiene varias
 // habilidades, su llama mide lo que la más profunda. Sin nivel queda en 0.
@@ -48,7 +44,7 @@ const dosCifras = (n) => String(n).padStart(2, '0')
 
 function Tecnicas({ areas }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().habilidades
   const id = useId()
   const idPanel = `${id}-panel`
   const idDe = (i) => `${id}-area-${i}`
@@ -78,7 +74,7 @@ function Tecnicas({ areas }) {
           idPanel={idPanel}
         />
       </div>
-      <div
+      <Aparece
         id={idPanel}
         role="tabpanel"
         tabIndex={0}
@@ -106,7 +102,7 @@ function Tecnicas({ areas }) {
             </Boton>
           </div>
         )}
-      </div>
+      </Aparece>
     </div>
   )
 }

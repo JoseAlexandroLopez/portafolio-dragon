@@ -1,10 +1,8 @@
 import { enIdioma } from '../../lib/enIdioma'
 import { urlArchivo } from '../../lib/urlArchivo'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
 import Icono from '../Icono'
 import ImagenRayas from '../ImagenRayas'
-
-const FALTA = { es: '[foto]', en: '[photo]' }
 
 const COLORES = {
   papel: { caja: 'papel', icono: 'text-bermellon-osc', rotulo: 'text-piedra' },
@@ -24,7 +22,9 @@ function Foto({ foto }) {
       <ImagenRayas
         src={urlArchivo('fotos', foto.imagen_path)}
         alt=""
-        texto={FALTA[idioma]}
+        texto={useTextos().falta.foto}
+        ancho={640}
+        alto={360}
         className="aspect-video w-full"
       />
       {pie && (

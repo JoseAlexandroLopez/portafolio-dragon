@@ -1,32 +1,13 @@
 import { useState } from 'react'
 import { useFotos } from '../lib/useDatos'
-import { useIdioma, useT } from '../lib/useIdioma'
+import { useDeslizar } from '../lib/useDeslizar'
+import { useIdioma, useT, useTextos } from '../lib/useIdioma'
+import { useMovimientoReducido } from '../lib/useMovimientoReducido'
 import EstadoError from './estados/EstadoError'
 import EstadoVacio from './estados/EstadoVacio'
 import Esqueleto from './estados/Esqueleto'
 import Icono from './Icono'
 import TarjetaFoto from './TarjetaFoto'
-
-const TEXTOS = {
-  es: {
-    mesa: 'Mis fotos',
-    foto: 'Foto',
-    de: 'de',
-    toca: 'Toca la foto para pasar a la siguiente',
-    pasar: 'Pasar a la siguiente',
-    anterior: 'Foto anterior',
-    siguiente: 'Foto siguiente',
-  },
-  en: {
-    mesa: 'My photos',
-    foto: 'Photo',
-    de: 'of',
-    toca: 'Tap the photo to see the next one',
-    pasar: 'Go to the next one',
-    anterior: 'Previous photo',
-    siguiente: 'Next photo',
-  },
-}
 
 // Sitio de cada foto en el montón, de arriba hacia abajo.
 // x, y: porcentaje del tamaño de la foto. giro: grados.
@@ -58,7 +39,7 @@ function Flecha({ icono, className, ...props }) {
   return (
     <button
       type="button"
-      className={`flex size-13 cursor-pointer items-center justify-center rounded-full border transition-colors ${className}`}
+      className={`flex size-13 cursor-pointer items-center justify-center rounded-full border hundible ${className}`}
       {...props}
     >
       <Icono nombre={icono} tamano={22} />
@@ -68,7 +49,7 @@ function Flecha({ icono, className, ...props }) {
 
 function Monton({ fotos }) {
   const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().fotos
   const total = fotos.length
   const [actual, setActual] = useState(0)
   // Por si al actualizar los datos quedan menos fotos.
@@ -76,7 +57,14 @@ function Monton({ fotos }) {
   const pie = useT(fotos[arriba])('pie')
   const varias = total > 1
 
+  const reducido = useMovimientoReducido()
   const mover = (pasos) => setActual((arriba + pasos + total) % total)
+  const { movido, gestos } = useDeslizar(mover)
+  // Mientras se desliza, la foto de arriba sigue al dedo. Al soltar, vuelve al montón.
+  const arrastre =
+    movido === null || reducido
+      ? undefined
+      : { translate: `${movido}px`, transitionDuration: '0s' }
 
   function alPresionarTecla(evento) {
     if (evento.key === 'ArrowRight') mover(1)
@@ -92,7 +80,10 @@ function Monton({ fotos }) {
     >
       {/* Sin este div, el montón no crece cuando un pie de foto es largo. */}
       <div>
-        <div className="group relative isolate mx-auto grid aspect-32/41 w-[62%] max-w-80">
+        <div
+          className="group relative isolate mx-auto grid aspect-32/41 w-[62%] max-w-80 touch-pan-y select-none"
+          {...(varias && gestos)}
+        >
           {fotos.map((foto, i) => {
             const puesto = (i - arriba + total) % total
             if (!seDibuja(puesto, total)) return null
@@ -100,8 +91,8 @@ function Monton({ fotos }) {
               <div
                 key={foto.id}
                 aria-hidden={puesto > 0}
-                style={estiloDe(puesto)}
-                className={`col-start-1 row-start-1 flex rounded transition-[transform,opacity] duration-300 ease-out ${
+                style={{ ...estiloDe(puesto), ...(puesto === 0 && arrastre) }}
+                className={`col-start-1 row-start-1 flex rounded transition-[transform,translate,opacity] duration-300 ease-out ${
                   puesto === 0
                     ? '-outline-offset-6 outline-bermellon-osc group-has-focus-visible:outline-2'
                     : ''

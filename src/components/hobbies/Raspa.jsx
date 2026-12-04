@@ -1,27 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { useIdioma } from '../../lib/useIdioma'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useTextos } from '../../lib/useIdioma'
 import Boton from '../Boton'
 import ImagenRayas from '../ImagenRayas'
 import CuadroDibujado from './CuadroDibujado'
-
-const TEXTOS = {
-  es: {
-    pista: 'Raspa aquí',
-    mostrar: 'Mostrar todo',
-    otro: 'Otro cuadro',
-    tapar: 'Volver a tapar',
-    falta: '[tu cuadro]',
-    aparecio: 'Apareció',
-  },
-  en: {
-    pista: 'Scratch here',
-    mostrar: 'Reveal all',
-    otro: 'Another painting',
-    tapar: 'Cover it again',
-    falta: '[your painting]',
-    aparecio: 'Revealed',
-  },
-}
 
 const PINCEL = 52 // px
 const META = 0.6 // parte descubierta para que la tinta se vaya sola
@@ -74,7 +55,8 @@ const puntoDe = ({ nativeEvent: { offsetX, offsetY } }) => ({
 // Raspa y descubre. "cuadros" es una lista de { src, titulo }. Si está vacía,
 // debajo de la tinta hay un dibujo.
 function Raspa({ cuadros, texto, reto }) {
-  const t = TEXTOS[useIdioma()]
+  const textos = useTextos()
+  const t = textos.hobbies.raspa
   const lienzo = useRef(null)
   const anterior = useRef(null)
   const medido = useRef(0)
@@ -82,10 +64,11 @@ function Raspa({ cuadros, texto, reto }) {
   const [visto, setVisto] = useState(false)
   const [empezado, setEmpezado] = useState(false)
   const cuadro = cuadros[turno % cuadros.length]
-  const titulo = cuadro?.titulo ?? t.falta
+  const titulo = cuadro?.titulo ?? textos.falta.cuadro
 
   // La tinta se vuelve a dibujar si cambia el tamaño de la tarjeta.
-  useEffect(() => {
+  // useLayoutEffect: deja de medir antes de que el lienzo salga de la página.
+  useLayoutEffect(() => {
     const vigia = new ResizeObserver(() => {
       tapar(lienzo.current)
       setEmpezado(false)
@@ -131,13 +114,17 @@ function Raspa({ cuadros, texto, reto }) {
 
   return (
     <>
-      <div className="relative min-h-65 flex-1 overflow-hidden rounded-xl">
+      {/* pan-y: con el dedo, deslizar hacia arriba o abajo mueve la página. Va también
+          aquí: sin la tinta, raspar de lado haría volver a la página anterior. */}
+      <div className="relative min-h-65 flex-1 touch-pan-y overflow-hidden rounded-xl">
         <div className="absolute inset-0">
           {cuadro ? (
             <ImagenRayas
               src={cuadro.src}
               alt={titulo}
               texto={titulo}
+              ancho={640}
+              alto={400}
               className="size-full"
             />
           ) : (
@@ -147,7 +134,6 @@ function Raspa({ cuadros, texto, reto }) {
         <p className="absolute right-3 bottom-3 ml-3 rounded-lg bg-sumi px-3 py-2 font-titulo text-xs leading-snug font-bold text-washi wrap-anywhere">
           {titulo}
         </p>
-        {/* pan-y: con el dedo, deslizar hacia arriba o abajo mueve la página. */}
         <canvas
           ref={lienzo}
           aria-hidden="true"
@@ -155,9 +141,9 @@ function Raspa({ cuadros, texto, reto }) {
           onPointerMove={seguir}
           onPointerUp={soltar}
           onPointerCancel={soltar}
-          className={`absolute inset-0 size-full cursor-crosshair touch-pan-y text-sumi ${
+          className={`absolute inset-0 size-full cursor-crosshair text-sumi ${
             visto
-              ? 'pointer-events-none opacity-0 transition-opacity duration-500'
+              ? 'pointer-events-none opacity-0 transition-opacity duration-400'
               : ''
           }`}
         />

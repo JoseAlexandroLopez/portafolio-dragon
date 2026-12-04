@@ -1,5 +1,5 @@
 import { useController, useFormContext } from 'react-hook-form'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { subirPdf } from '../../../lib/archivos'
 import { urlDeRuta } from '../../../lib/urlArchivo'
 import Boton from '../../Boton'
@@ -41,6 +41,12 @@ function CampoPdf({ nombre, etiqueta, ayuda }) {
     setValue(nombre, ruta, { shouldDirty: true, shouldValidate: true })
   }
 
+  // El botón desaparece: el foco pasa al recuadro para subir.
+  function quitarPdf() {
+    ponerRuta(null)
+    document.getElementById(id).focus()
+  }
+
   return (
     <Campo {...{ id, etiqueta, ayuda, error }} grupo>
       <div className="flex flex-col gap-3">
@@ -64,7 +70,7 @@ function CampoPdf({ nombre, etiqueta, ayuda }) {
             >
               {t.ver} <span aria-hidden="true">↗</span>
             </Boton>
-            <Boton variante="secundario" onClick={() => ponerRuta(null)}>
+            <Boton variante="secundario" onClick={quitarPdf}>
               {t.quitar}
             </Boton>
           </div>

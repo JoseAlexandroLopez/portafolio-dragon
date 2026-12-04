@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useIdioma } from '../../lib/useIdioma'
+import { useTextos } from '../../lib/useIdioma'
 import Boton from '../Boton'
 
 const ROUNDS = 3
@@ -7,29 +7,6 @@ const MS_ROUND = 3 * 60 * 1000
 const MS_REVISAR = 200
 const RADIO = 84
 const VUELTA = 2 * Math.PI * RADIO
-
-const TEXTOS = {
-  es: {
-    reloj: (n) => `Tiempo del round ${n}`,
-    round: (n) => `Round ${n} de ${ROUNDS}`,
-    iniciar: (n) => `Iniciar round ${n}`,
-    pausar: 'Pausar',
-    seguir: 'Continuar',
-    reiniciar: 'Reiniciar',
-    termino: (n) => `Terminó el round ${n} de ${ROUNDS}. Respira.`,
-    listo: 'Tres rounds completos. Buen trabajo.',
-  },
-  en: {
-    reloj: (n) => `Time of round ${n}`,
-    round: (n) => `Round ${n} of ${ROUNDS}`,
-    iniciar: (n) => `Start round ${n}`,
-    pausar: 'Pause',
-    seguir: 'Resume',
-    reiniciar: 'Restart',
-    termino: (n) => `Round ${n} of ${ROUNDS} is over. Breathe.`,
-    listo: 'Three rounds done. Good job.',
-  },
-}
 
 // 125000 -> "2:05"
 function reloj(ms) {
@@ -40,11 +17,12 @@ function reloj(ms) {
 // Temporizador de tres rounds. Se mide contra la hora del equipo: no se atrasa
 // aunque la pestaña quede en segundo plano.
 function Box({ texto }) {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().hobbies.box
   const [hechos, setHechos] = useState(0)
   const [restante, setRestante] = useState(MS_ROUND)
   const [corriendo, setCorriendo] = useState(false)
   const final = useRef(0)
+  const principal = useRef(null)
   const completo = hechos === ROUNDS
   const round = Math.min(hechos + 1, ROUNDS)
   const sinEmpezar = restante === MS_ROUND
@@ -74,6 +52,8 @@ function Box({ texto }) {
     setCorriendo(false)
     setHechos(0)
     setRestante(MS_ROUND)
+    // "Reiniciar" desaparece: el foco pasa al botón que queda.
+    principal.current.focus({ preventScroll: true })
   }
 
   let accion = t.seguir
@@ -113,7 +93,7 @@ function Box({ texto }) {
               {reloj(restante)}
             </span>
             <span className="mt-1.5 text-xs tracking-[0.2em] uppercase">
-              {t.round(round)}
+              {t.round(round, ROUNDS)}
             </span>
           </div>
         </div>
@@ -133,19 +113,19 @@ function Box({ texto }) {
           <p aria-live="polite" className="min-h-6 font-bold">
             {completo
               ? t.listo
-              : hechos > 0 && sinEmpezar && !corriendo && t.termino(hechos)}
+              : hechos > 0 && sinEmpezar && !corriendo && t.termino(hechos, ROUNDS)}
           </p>
           <div className="flex flex-wrap gap-2.5">
-            {!completo && (
-              <Boton variante="oscuro" onClick={alternar}>
-                {accion}
-              </Boton>
-            )}
-            {(hechos > 0 || corriendo || !sinEmpezar) && (
-              <Boton
-                variante={completo ? 'oscuro' : 'borde'}
-                onClick={reiniciar}
-              >
+            {/* Es el mismo botón hasta el final: no pierde el foco. */}
+            <Boton
+              ref={principal}
+              variante="oscuro"
+              onClick={completo ? reiniciar : alternar}
+            >
+              {completo ? t.reiniciar : accion}
+            </Boton>
+            {!completo && (hechos > 0 || corriendo || !sinEmpezar) && (
+              <Boton variante="borde" onClick={reiniciar}>
                 {t.reiniciar}
               </Boton>
             )}

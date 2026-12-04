@@ -1,9 +1,10 @@
-import { FUERA_DEL_CODIGO, JUEGOS } from '../../data/hobbies'
+import { JUEGOS } from '../../data/hobbies'
 import { enIdioma } from '../../lib/enIdioma'
 import { repartirHobbies } from '../../lib/repartoHobbies'
 import { urlArchivo } from '../../lib/urlArchivo'
 import { useFotos, useHobbies, useObras } from '../../lib/useDatos'
-import { useIdioma } from '../../lib/useIdioma'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
+import Aparece from '../Aparece'
 import Deslizador from '../Deslizador'
 import Esqueleto from '../estados/Esqueleto'
 import TarjetaFoto from '../TarjetaFoto'
@@ -14,11 +15,6 @@ import Box from './Box'
 import Raspa from './Raspa'
 import TarjetaJuego from './TarjetaJuego'
 
-const TEXTOS = {
-  es: { anterior: 'Fotos anteriores', siguiente: 'Fotos siguientes' },
-  en: { anterior: 'Previous photos', siguiente: 'Next photos' },
-}
-
 const MINIJUEGOS = {
   pincel: Raspa,
   torre: Ajedrez,
@@ -28,10 +24,10 @@ const MINIJUEGOS = {
 
 const NADA = []
 
-// Un juego con lo que haya en el panel. Lo que falte sale de data/hobbies.js.
+// Un juego con lo que haya en el panel. Lo que falte sale de src/i18n.
 function Juego({ juego, hobby, foto, obras }) {
   const idioma = useIdioma()
-  const t = juego[idioma]
+  const t = useTextos().hobbies.juegos[juego.icono]
   const Minijuego = MINIJUEGOS[juego.icono]
   const props = {
     texto: (hobby && enIdioma(hobby, 'descripcion', idioma)) || t.texto,
@@ -68,6 +64,7 @@ function Juego({ juego, hobby, foto, obras }) {
 // Los minijuegos. Si no hay conexión, se juegan igual.
 function Hobbies() {
   const idioma = useIdioma()
+  const { momentos } = useTextos().hobbies
   const hobbies = useHobbies()
   const fotos = useFotos('hobbies')
   const obras = useObras()
@@ -87,22 +84,21 @@ function Hobbies() {
     <div className="flex w-full max-w-7xl min-w-0 flex-col gap-10">
       <div className="-mx-3 grid gap-5.5 sm:mx-0 xl:grid-cols-2">
         {reparto.map(({ juego, hobby, foto }) => (
-          <Juego
-            key={juego.icono}
-            juego={juego}
-            hobby={hobby}
-            foto={foto}
-            obras={pinturas}
-          />
+          <Aparece key={juego.icono} className="grid min-w-0 grid-cols-1">
+            <Juego juego={juego} hobby={hobby} foto={foto} obras={pinturas} />
+          </Aparece>
         ))}
         {otrosHobbies.map((hobby) => (
-          <TarjetaHobby key={hobby.id} hobby={hobby} idioma={idioma} />
+          <Aparece key={hobby.id} className="grid min-w-0 grid-cols-1">
+            <TarjetaHobby hobby={hobby} idioma={idioma} nivel="h2" />
+          </Aparece>
         ))}
       </div>
       {otrasFotos.length > 0 && (
         <Deslizador
-          intro={FUERA_DEL_CODIGO[idioma].momentos}
-          {...TEXTOS[idioma]}
+          intro={momentos.intro}
+          anterior={momentos.anterior}
+          siguiente={momentos.siguiente}
         >
           {otrasFotos.map((foto) => (
             <li key={foto.id} className="w-70 max-w-full shrink-0 snap-start">

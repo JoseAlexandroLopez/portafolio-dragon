@@ -1,23 +1,18 @@
 import { useEffect } from 'react'
-import { META } from '../../data/trayectoria'
+import { SECRETOS } from '../../data/secretos'
 import { useEnPantalla } from '../../lib/useEnPantalla'
-import { useIdioma } from '../../lib/useIdioma'
-import { descubrirSecreto, SECRETOS } from '../../lib/useSecretos'
-import AvisoSecreto from '../AvisoSecreto'
+import { useIdioma, useTextos } from '../../lib/useIdioma'
+import { descubrirSecreto } from '../../lib/useSecretos'
+import Aparece from '../Aparece'
 import TarjetaEtapa from '../TarjetaEtapa'
-
-const FINAL = {
-  es: 'Llegaste al final del camino',
-  en: 'You reached the end of the path',
-}
 
 const PUNTO =
   'relative pl-8 before:absolute before:top-7 before:-left-[7px] before:size-3 before:rotate-45'
 
-// El camino como lista, para quien pidió menos movimiento.
+// El camino como lista: en el celular y para quien pidió menos movimiento.
 function ListaEtapas({ etapas }) {
   const idioma = useIdioma()
-  const meta = META[idioma]
+  const { meta } = useTextos().trayectoria
   const [final, vista] = useEnPantalla()
 
   useEffect(() => {
@@ -28,9 +23,13 @@ function ListaEtapas({ etapas }) {
     <div className="w-full max-w-3xl">
       <ol className="ml-2 flex flex-col gap-4 border-l-2 border-linea">
         {etapas.map((etapa) => (
-          <li key={etapa.id} className={`${PUNTO} before:bg-bermellon`}>
+          <Aparece
+            como="li"
+            key={etapa.id}
+            className={`${PUNTO} before:bg-bermellon`}
+          >
             <TarjetaEtapa etapa={etapa} idioma={idioma} nivel="h2" />
-          </li>
+          </Aparece>
         ))}
         <li
           ref={final}
@@ -46,11 +45,6 @@ function ListaEtapas({ etapas }) {
           </div>
         </li>
       </ol>
-      <div aria-live="polite" className="mt-4 flex min-h-10 pl-10">
-        {vista && (
-          <AvisoSecreto frase={FINAL[idioma]} numero={SECRETOS.camino} />
-        )}
-      </div>
     </div>
   )
 }

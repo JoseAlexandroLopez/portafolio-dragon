@@ -3,17 +3,20 @@ import { useEffect, useRef, useState } from 'react'
 const VACIADO = 2 // al soltar se vacía el doble de rápido
 const MAX_CUADRO = 100 // ms: si el navegador se traba, no se llena de golpe
 const TECLAS = [' ', 'Enter']
+const TOQUES = 4 // con el teclado también se llena con toques
 
 // Mantener presionado un botón hasta que se llene:
 //   const { progreso, gestos } = usePressHold(1200, alTerminar)
 //   <button {...gestos}>
 // "progreso" va de 0 a 1. Lleno, un toque nuevo lo vuelve a 0.
-// Funciona con mouse, con el dedo y manteniendo Espacio o Enter.
+// Funciona con mouse, con el dedo y manteniendo Espacio o Enter. Con el teclado no se
+// vacía al soltar: quien no puede mantener la tecla lo llena con varios toques.
 export function usePressHold(ms, onDone) {
   const [progreso, setProgreso] = useState(0)
   const valor = useRef(0)
   const cuadro = useRef(0)
   const porTecla = useRef(false)
+  const desde = useRef(0) // cuánto llevaba al presionar la tecla
   // Evita que el click que llega al soltar lo vacíe en el mismo gesto.
   const justWoke = useRef(false)
 
@@ -71,17 +74,21 @@ export function usePressHold(ms, onDone) {
     }
     porTecla.current = valor.current < 1
     if (porTecla.current) evento.preventDefault()
+    desde.current = valor.current
     presionar()
   }
 
   function alSoltarTecla(evento) {
     if (!TECLAS.includes(evento.key)) return
-    if (porTecla.current) {
-      evento.preventDefault()
-      justWoke.current = false
-    }
+    if (!porTecla.current) return
+    evento.preventDefault()
     porTecla.current = false
-    soltar()
+    justWoke.current = false
+    if (valor.current === 1) return
+    cancelAnimationFrame(cuadro.current)
+    const nuevo = Math.max(valor.current, desde.current + 1 / TOQUES)
+    if (nuevo < 1) poner(nuevo)
+    else terminar()
   }
 
   function alHacerClick(evento) {

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useMovimientoReducido } from '../lib/useMovimientoReducido'
+import Aparece from './Aparece'
 import Icono from './Icono'
 
 const UMBRAL = 4 // px de margen para saber si llegó a un extremo
@@ -9,7 +10,7 @@ function Flecha({ icono, apagada, ...props }) {
     <button
       type="button"
       aria-disabled={apagada}
-      className="flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current transition-colors hover:border-bermellon aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:border-current"
+      className="flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current hundible hover:border-bermellon apagable aria-disabled:cursor-default aria-disabled:hover:border-current"
       {...props}
     >
       <Icono nombre={icono} tamano={22} />
@@ -32,7 +33,8 @@ function Deslizador({ intro, anterior, siguiente, children }) {
     })
   }
 
-  useEffect(() => {
+  // useLayoutEffect: deja de medir antes de que la fila salga de la página.
+  useLayoutEffect(() => {
     const vigia = new ResizeObserver(medir)
     vigia.observe(fila.current)
     return () => vigia.disconnect()
@@ -67,13 +69,14 @@ function Deslizador({ intro, anterior, siguiente, children }) {
         )}
       </div>
       {/* El margen negativo deja sitio al borde del foco, que si no se corta. */}
-      <ul
+      <Aparece
+        como="ul"
         ref={fila}
         onScroll={medir}
         className="-m-1.5 flex snap-x snap-mandatory scroll-px-1.5 gap-5 overflow-x-auto overscroll-x-contain p-1.5 [scrollbar-width:none]"
       >
         {children}
-      </ul>
+      </Aparece>
     </div>
   )
 }

@@ -1,4 +1,5 @@
-// enIdioma(fila, 'titulo', 'en') -> titulo_en. Si falta, devuelve el español.
+// enIdioma(fila, 'titulo', 'en') -> titulo_en. Si está vacío, devuelve el español.
 export function enIdioma(fila, campo, idioma) {
-  return fila[`${campo}_${idioma}`] || fila[`${campo}_es`]
+  const texto = fila[`${campo}_${idioma}`]
+  return texto?.trim() ? texto : fila[`${campo}_es`]
 }

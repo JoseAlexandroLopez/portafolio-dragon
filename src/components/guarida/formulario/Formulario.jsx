@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { borrarArchivos } from '../../../lib/archivos'
+import { desplazarA } from '../../../lib/desplazar'
 import { actualizar, crear } from '../../../lib/registros'
 import { useSalirSinGuardar } from '../../../lib/useSalirSinGuardar'
 import Boton from '../../Boton'
@@ -78,8 +79,14 @@ function PanelPrevio({ control, seccion, idioma }) {
   const { vistaPrevia, textos } = seccion
 
   return (
-    <aside className="min-w-0 flex-[1_1_18rem] self-start rounded-[14px] border border-linea bg-sumi-2 p-5 lg:sticky lg:top-7">
-      <h2 className="mb-3.5 text-xs font-bold tracking-[0.22em] text-niebla uppercase">
+    <aside
+      aria-labelledby="vista-previa"
+      className="min-w-0 flex-[1_1_18rem] self-start rounded-[14px] border border-linea bg-sumi-2 p-5 lg:sticky lg:top-7"
+    >
+      <h2
+        id="vista-previa"
+        className="mb-3.5 text-xs font-bold tracking-[0.22em] text-niebla uppercase"
+      >
         {t.vistaPrevia}
       </h2>
       <div className="flex justify-center">
@@ -182,7 +189,7 @@ function Formulario({ seccion, fila, esNuevo, titulo, padre, alGuardar }) {
         irAlCampo(campo)
       } else {
         // El aviso está arriba: sube para que se vea.
-        window.scrollTo(0, 0)
+        desplazarA(0)
       }
       return
     }
@@ -222,7 +229,7 @@ function Formulario({ seccion, fila, esNuevo, titulo, padre, alGuardar }) {
       <p
         role="status"
         className={
-          guardado && !formState.isDirty ? 'font-medium text-oro' : 'sr-only'
+          guardado && !formState.isDirty ? 'font-bold text-oro' : 'sr-only'
         }
       >
         {guardado && !formState.isDirty && t.guardado}

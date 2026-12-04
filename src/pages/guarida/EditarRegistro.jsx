@@ -4,7 +4,7 @@ import Boton from '../../components/Boton'
 import EstadoCarga from '../../components/guarida/EstadoCarga'
 import Formulario from '../../components/guarida/formulario/Formulario'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 import { leer, listar } from '../../lib/registros'
 
 const TEXTOS = {

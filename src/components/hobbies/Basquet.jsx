@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SECRETOS } from '../../data/secretos'
 import {
   ANCHO_ARO,
   AROS,
@@ -8,36 +9,10 @@ import {
   simular,
   TABLERO,
 } from '../../lib/lanzamiento'
-import { useIdioma } from '../../lib/useIdioma'
+import { useTextos } from '../../lib/useIdioma'
 import { useMovimientoReducido } from '../../lib/useMovimientoReducido'
-import { descubrirSecreto, SECRETOS } from '../../lib/useSecretos'
-import AvisoSecreto from '../AvisoSecreto'
+import { descubrirSecreto } from '../../lib/useSecretos'
 import Boton from '../Boton'
-
-const TEXTOS = {
-  es: {
-    cancha: 'Cancha de básquet con un balón y un aro',
-    angulo: 'Ángulo',
-    fuerza: 'Fuerza',
-    lanzar: 'Lanzar',
-    marcador: (n, racha, mejor) =>
-      `Encestes: ${n} · Racha: ${racha} · Mejor racha: ${mejor}`,
-    canasta: 'Canasta. El aro se mueve: apunta otra vez.',
-    fallo: 'Casi. Cambia el ángulo o la fuerza.',
-    logro: 'Tres seguidas',
-  },
-  en: {
-    cancha: 'Basketball court with a ball and a hoop',
-    angulo: 'Angle',
-    fuerza: 'Power',
-    lanzar: 'Shoot',
-    marcador: (n, racha, mejor) =>
-      `Baskets: ${n} · Streak: ${racha} · Best streak: ${mejor}`,
-    canasta: 'Basket. The hoop moves: aim again.',
-    fallo: 'So close. Change the angle or the power.',
-    logro: 'Three in a row',
-  },
-}
 
 const LIMITES = { angulo: [20, 85], fuerza: [0, 100] }
 const INICIO = { angulo: 45, fuerza: 40 }
@@ -97,7 +72,7 @@ function Control({ nombre, valor, unidad, limites, alCambiar }) {
     <label className="flex min-w-0 flex-[1_1_8rem] flex-col">
       <span className="flex justify-between gap-2 font-titulo text-sm font-bold">
         {nombre}
-        <span>
+        <span aria-hidden="true">
           {valor}
           {unidad}
         </span>
@@ -107,6 +82,7 @@ function Control({ nombre, valor, unidad, limites, alCambiar }) {
         min={limites[0]}
         max={limites[1]}
         value={valor}
+        aria-valuetext={`${valor}${unidad}`}
         onChange={({ target }) => alCambiar(Number(target.value))}
         className="h-11 w-full cursor-pointer accent-bermellon-osc"
       />
@@ -116,7 +92,7 @@ function Control({ nombre, valor, unidad, limites, alCambiar }) {
 
 // Se lanza jalando el balón hacia atrás, o con los controles y el botón.
 function Basquet({ texto, reto }) {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().hobbies.basquet
   const reducido = useMovimientoReducido()
   const cancha = useRef(null)
   const balon = useRef(null)
@@ -130,7 +106,6 @@ function Basquet({ texto, reto }) {
   const [marca, setMarca] = useState({ encestes: 0, racha: 0, mejor: 0 })
   const [resultado, setResultado] = useState(null) // 'canasta' o 'fallo'
   const [aro, setAro] = useState(AROS[0])
-  const logro = marca.racha >= PARA_SECRETO
 
   useEffect(
     () => () => {
@@ -242,9 +217,10 @@ function Basquet({ texto, reto }) {
 
   return (
     <div className="flex flex-wrap items-center gap-5">
+      {/* pan-y: si el dedo no acierta al balón, no vuelve a la página anterior. */}
       <div
         ref={cancha}
-        className="relative aspect-4/3 min-w-0 max-xl:max-w-md flex-[2_1_20rem] overflow-hidden rounded-xl bg-sumi"
+        className="relative aspect-4/3 touch-pan-y min-w-0 max-xl:max-w-md flex-[2_1_20rem] overflow-hidden rounded-xl bg-sumi"
       >
         <svg
           role="img"
@@ -292,14 +268,6 @@ function Basquet({ texto, reto }) {
             volando ? '' : jalon ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         />
-        <div
-          aria-live="polite"
-          className="pointer-events-none absolute top-3 left-3"
-        >
-          {logro && (
-            <AvisoSecreto frase={t.logro} numero={SECRETOS.encestar} />
-          )}
-        </div>
       </div>
 
       <div className="flex min-w-0 flex-[1_1_10rem] flex-col gap-4">
@@ -314,7 +282,7 @@ function Basquet({ texto, reto }) {
             {resultado && t[resultado]}
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-5">
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
           <Control
             nombre={t.angulo}
             valor={tiro.angulo}

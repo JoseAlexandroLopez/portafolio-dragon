@@ -1,12 +1,6 @@
 import { useState } from 'react'
-import { TECNOLOGIAS } from '../../data/inicio'
-import { useIdioma } from '../../lib/useIdioma'
+import { useTextos } from '../../lib/useIdioma'
 import Icono from '../Icono'
-
-const TEXTOS = {
-  es: { pausar: 'Pausar la cinta', mover: 'Mover la cinta' },
-  en: { pausar: 'Pause the ticker', mover: 'Play the ticker' },
-}
 
 function Grupo({ nombres, className = '', ...props }) {
   return (
@@ -27,8 +21,7 @@ function Grupo({ nombres, className = '', ...props }) {
 // Cinta de tecnologías: avanza sola con CSS. La lista va dos veces para que no
 // se vea el salto. Con movimiento reducido queda quieta y completa.
 function Cinta() {
-  const idioma = useIdioma()
-  const t = TEXTOS[idioma]
+  const t = useTextos().inicio.cinta
   const [quieta, setQuieta] = useState(false)
 
   return (
@@ -39,9 +32,9 @@ function Cinta() {
             quieta ? '[animation-play-state:paused]!' : ''
           }`}
         >
-          <Grupo nombres={TECNOLOGIAS[idioma]} />
+          <Grupo nombres={t.tecnologias} />
           <Grupo
-            nombres={TECNOLOGIAS[idioma]}
+            nombres={t.tecnologias}
             aria-hidden="true"
             className="motion-reduce:hidden"
           />
@@ -51,7 +44,7 @@ function Cinta() {
         type="button"
         aria-label={quieta ? t.mover : t.pausar}
         onClick={() => setQuieta(!quieta)}
-        className="flex size-16 shrink-0 cursor-pointer items-center justify-center -outline-offset-6! motion-reduce:hidden"
+        className="hundible flex size-16 shrink-0 cursor-pointer items-center justify-center -outline-offset-6! motion-reduce:hidden"
       >
         <Icono nombre={quieta ? 'play' : 'pausa'} tamano={24} />
       </button>

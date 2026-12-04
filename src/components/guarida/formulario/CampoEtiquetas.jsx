@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useController } from 'react-hook-form'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { simplificar } from '../../../lib/texto'
 import { CAJA, describir } from './ayudas'
 import Campo from './Campo'
@@ -21,6 +21,7 @@ function CampoEtiquetas({ nombre, etiqueta }) {
   const t = TEXTOS[IDIOMA]
   const { field, fieldState } = useController({ name: nombre })
   const [texto, setTexto] = useState('')
+  const caja = useRef(null)
   const error = fieldState.error?.message
   const id = `campo-${nombre}`
 
@@ -35,6 +36,12 @@ function CampoEtiquetas({ nombre, etiqueta }) {
     setTexto('')
   }
 
+  // El botón desaparece: el foco pasa a la caja.
+  function quitar(palabra) {
+    field.onChange(field.value.filter((e) => e !== palabra))
+    caja.current.focus()
+  }
+
   return (
     <Campo {...{ id, etiqueta, error }} ayuda={t.ayuda}>
       {field.value.length > 0 && (
@@ -44,7 +51,7 @@ function CampoEtiquetas({ nombre, etiqueta }) {
               <button
                 type="button"
                 aria-label={t.quitar(e)}
-                onClick={() => field.onChange(field.value.filter((x) => x !== e))}
+                onClick={() => quitar(e)}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-sumi-3 px-3 text-sm font-semibold hover:text-oro"
               >
                 {e} <span aria-hidden="true">×</span>
@@ -54,7 +61,10 @@ function CampoEtiquetas({ nombre, etiqueta }) {
         </ul>
       )}
       <input
-        ref={field.ref}
+        ref={(elemento) => {
+          caja.current = elemento
+          field.ref(elemento)
+        }}
         id={id}
         value={texto}
         autoComplete="off"

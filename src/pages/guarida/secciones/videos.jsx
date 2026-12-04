@@ -4,7 +4,7 @@ import CamposBilingues from '../../../components/guarida/formulario/CamposBiling
 import CampoTexto from '../../../components/guarida/formulario/CampoTexto'
 import Interruptor from '../../../components/guarida/formulario/Interruptor'
 import TarjetaVideo from '../../../components/TarjetaVideo'
-import { IDIOMA } from '../../../data/secciones'
+import { IDIOMA } from '../../../data/idiomaPanel'
 import { COMUNES } from '../../../data/textosPanel'
 import { archivo, bilingue, urlTikTok } from '../../../lib/esquemas'
 

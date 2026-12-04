@@ -1,14 +1,9 @@
 import { useId } from 'react'
-import { useIdioma } from '../../lib/useIdioma'
-
-const TEXTOS = {
-  es: { foto: '[Tu foto]', pista: 'recortada, sin fondo, de pecho para arriba' },
-  en: { foto: '[Your photo]', pista: 'cut out, no background, chest up' },
-}
+import { useTextos } from '../../lib/useIdioma'
 
 // Ocupa el lugar del retrato mientras no haya uno.
 function Silueta() {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().inicio.retrato
   const rayas = useId()
 
   return (

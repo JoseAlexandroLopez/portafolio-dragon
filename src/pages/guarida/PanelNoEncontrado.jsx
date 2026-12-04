@@ -1,7 +1,7 @@
 import Boton from '../../components/Boton'
 import PaginaPanel from '../../components/guarida/PaginaPanel'
 import { RUTAS_GUARIDA } from '../../data/guarida'
-import { IDIOMA } from '../../data/secciones'
+import { IDIOMA } from '../../data/idiomaPanel'
 
 const TEXTOS = {
   es: {

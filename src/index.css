@@ -1,11 +1,10 @@
 @import 'tailwindcss';
 
-/* Solo los archivos "latin": cubren español e inglés. */
-@import '@fontsource/chakra-petch/latin-500.css';
+/* Solo los archivos "latin", que cubren español e inglés, y los pesos que se usan.
+   Chakra Petch siempre va en 600 o 700: el texto normal es Zen Kaku Gothic New. */
 @import '@fontsource/chakra-petch/latin-600.css';
 @import '@fontsource/chakra-petch/latin-700.css';
 @import '@fontsource/zen-kaku-gothic-new/latin-400.css';
-@import '@fontsource/zen-kaku-gothic-new/latin-500.css';
 @import '@fontsource/zen-kaku-gothic-new/latin-700.css';
 
 /* "static" mantiene todas las variables aunque todavía no se usen. */
@@ -26,10 +25,12 @@
   --font-texto: 'Zen Kaku Gothic New', sans-serif;
 
   --animate-aparecer: aparecer 200ms ease-out;
+  --animate-aparecer-luego: aparecer 200ms ease-out 200ms backwards;
   --animate-cinta: cinta 30s linear infinite;
   --animate-sello: sello 220ms ease-in;
-  --animate-estampar: estampar 420ms ease-out;
-  --animate-sacudir: sacudir 420ms ease-in-out;
+  --animate-sello-luego: sello 220ms ease-in 300ms backwards;
+  --animate-estampar: estampar 380ms ease-out;
+  --animate-sacudir: sacudir 380ms ease-in-out;
 
   @keyframes aparecer {
     from {
@@ -88,6 +89,38 @@
   color: var(--color-sumi);
 }
 
+/* Botón que se hunde un poco al presionarlo. Va en lugar de transition-colors. */
+@utility hundible {
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms,
+    scale 120ms ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [aria-disabled='true']) {
+      scale: 0.96;
+
+      /* Al achicarse, el borde se aleja del mouse y el clic se perdería: mientras
+         está hundido, la zona que se puede tocar sigue siendo la misma. */
+      &::after {
+        position: absolute;
+        inset: -4%;
+        border-radius: inherit;
+        content: '';
+      }
+    }
+  }
+}
+
+/* Flecha que llegó al final: se apaga, pero con el teclado su foco se ve entero. */
+@utility apagable {
+  &[aria-disabled='true']:not(:focus-visible),
+  &[aria-disabled='true']:focus-visible > * {
+    opacity: 0.4;
+  }
+}
+
 /* Relleno de las imágenes que todavía no existen. */
 @utility rayas {
   background: repeating-linear-gradient(
@@ -104,12 +137,13 @@
     color: var(--color-washi);
     font-family: var(--font-texto);
     line-height: 1.6;
+    /* Guarda el sitio de la barra: nada se corre al pasar entre páginas cortas y largas. */
+    scrollbar-gutter: stable;
   }
 
   /* Con una ventana abierta, la página de atrás no se mueve. */
   html:has(dialog:modal) {
     overflow: hidden;
-    scrollbar-gutter: stable;
   }
 
   h1,
@@ -122,6 +156,12 @@
   :focus-visible {
     outline: 2px solid var(--foco, var(--color-oro));
     outline-offset: 2px;
+  }
+
+  /* Al llegar con el teclado, nada queda debajo del encabezado ni de la barra de
+     secciones. */
+  :is(a[href], button, input, select, textarea, summary, [tabindex='0']) {
+    scroll-margin-block: 5.25rem 4.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

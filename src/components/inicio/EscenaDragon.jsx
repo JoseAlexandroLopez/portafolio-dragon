@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { useIdioma } from '../../lib/useIdioma'
+import { SECRETOS } from '../../data/secretos'
+import { useTextos } from '../../lib/useIdioma'
 import { usePressHold } from '../../lib/usePressHold'
-import { descubrirSecreto, SECRETOS } from '../../lib/useSecretos'
-import AvisoSecreto from '../AvisoSecreto'
+import { descubrirSecreto } from '../../lib/useSecretos'
 import Icono from '../Icono'
 import BotonDespertar from './BotonDespertar'
 
@@ -11,38 +11,24 @@ const RetratoFoto = lazy(() => import('./RetratoFoto'))
 
 const MS_DESPERTAR = 1200
 
-const TEXTOS = {
-  es: {
-    despierto: 'El dragón despierto delante del sol bermellón',
-    dormido: 'El dragón dormido, apenas visible',
-    soyYo: 'Este soy yo',
-    rugido: 'Rugido desbloqueado',
-  },
-  en: {
-    despierto: 'The dragon awake in front of the vermilion sun',
-    dormido: 'The dragon asleep, barely visible',
-    soyYo: 'This is me',
-    rugido: 'Roar unlocked',
-  },
-}
-
 // Los dos logos tienen márgenes distintos: con estas medidas coinciden trazo a trazo.
 const FANTASMA = 'top-[-1.19%] left-[-1.27%] w-[82.31%]'
 const COLOR = 'top-0 left-0 w-[81.03%]'
 const DRAGON =
-  'absolute h-auto max-w-none transition-opacity duration-500 ease-out select-none'
+  'absolute h-auto max-w-none transition-opacity duration-400 ease-out select-none'
 
 // El dragón y el sol atrás, el retrato adelante y el botón para despertarlo.
-// Las posiciones van en porcentaje: la escena se achica entera.
+// Las posiciones van en porcentaje: la escena se achica entera. En el celular mide
+// lo que deja libre la pantalla, para que se vea también el botón de abajo.
 function EscenaDragon() {
-  const t = TEXTOS[useIdioma()]
+  const t = useTextos().inicio.escena
   const { progreso, gestos } = usePressHold(MS_DESPERTAR, () =>
     descubrirSecreto(SECRETOS.despertar),
   )
   const despierto = progreso === 1
 
   return (
-    <div className="relative isolate mx-auto aspect-580/620 w-full max-w-105 xl:max-w-145">
+    <div className="relative isolate mx-auto aspect-580/620 w-full max-w-105 max-lg:max-w-[clamp(17.5rem,(100svh_-_33rem)*0.935,26.25rem)] xl:max-w-145">
       <div role="img" aria-label={despierto ? t.despierto : t.dormido}>
         <img
           src="/marca/una-tinta-washi.svg"
@@ -78,12 +64,6 @@ function EscenaDragon() {
         gestos={gestos}
         className="absolute bottom-0 left-0"
       />
-
-      <div aria-live="polite" className="absolute top-0 left-0">
-        {despierto && (
-          <AvisoSecreto frase={t.rugido} numero={SECRETOS.despertar} />
-        )}
-      </div>
     </div>
   )
 }
