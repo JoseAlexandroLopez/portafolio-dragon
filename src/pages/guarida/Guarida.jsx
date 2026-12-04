@@ -54,28 +54,32 @@ function Guarida() {
   const { estado, reintentar } = useSesion()
 
   return (
-    <Routes>
-      <Route
-        path="entrar"
-        element={<Entrar estado={estado} reintentar={reintentar} />}
-      />
-      <Route element={<RutaAdmin estado={estado} />}>
-        <Route element={<LayoutGuarida />}>
-          {SECCIONES_PANEL.map(({ ruta, nombre }) => {
-            // Estas rutas cuelgan de /guarida, así que van sin ese comienzo.
-            const path = ruta.slice(RUTAS_GUARIDA.panel.length + 1)
-            return (
-              <Route
-                key={ruta}
-                path={SECCIONES_LISTAS[ruta] ? `${path}/*` : path}
-                element={paginaDe(ruta, nombre[IDIOMA])}
-              />
-            )
-          })}
-          <Route path="*" element={<PanelNoEncontrado />} />
+    <>
+      {/* React la sube al <head> mientras se esté dentro de /guarida. */}
+      <meta name="robots" content="noindex" />
+      <Routes>
+        <Route
+          path="entrar"
+          element={<Entrar estado={estado} reintentar={reintentar} />}
+        />
+        <Route element={<RutaAdmin estado={estado} />}>
+          <Route element={<LayoutGuarida />}>
+            {SECCIONES_PANEL.map(({ ruta, nombre }) => {
+              // Estas rutas cuelgan de /guarida, así que van sin ese comienzo.
+              const path = ruta.slice(RUTAS_GUARIDA.panel.length + 1)
+              return (
+                <Route
+                  key={ruta}
+                  path={SECCIONES_LISTAS[ruta] ? `${path}/*` : path}
+                  element={paginaDe(ruta, nombre[IDIOMA])}
+                />
+              )
+            })}
+            <Route path="*" element={<PanelNoEncontrado />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </>
   )
 }
 

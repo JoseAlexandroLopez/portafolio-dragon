@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Al publicar, cambia og:image y twitter:image por la dirección completa (https://tu-dominio/og-image.png). -->
+    <!-- Las redes piden la imagen con dirección completa: sale de VITE_SITIO_URL al compilar. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content="Alexandro López · Ingeniero de Sistemas" />
@@ -26,7 +26,7 @@
       property="og:description"
       content="Despierto ideas y las convierto en sistemas."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="%VITE_SITIO_URL%/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -34,7 +34,7 @@
       content="Logo de Alexandro López: un dragón frente a un sol bermellón"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="%VITE_SITIO_URL%/og-image.png" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,4 @@
+# Todo el sitio es público, menos el panel de administración.
+User-agent: *
+Allow: /
+Disallow: /guarida
